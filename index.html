@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Maison de Gabriel</title>
+<link rel="icon" href="icon.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#f3e8e7"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="La Maison de Gabriel Commandes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE soft, handmade, elegant: the shop's own boutique voice, calm at the workbench
+   IDEA a small atelier app: left column = the day's task and the reference binders, right = the production card
+   PICTURE the product photo, large, rounded, vertically centred beside the recipe
+   COLOUR warm ivory ground, greige sidebar, blush from the logo, cocoa ink, dusty-rose accent, honey for beeswax
+   TYPE Cormorant Garamond (wordmark, SKU, titles) + Jost (labels, numbers)
+   LAYOUT desktop: 290px sidebar + content; phone: top bar with menu, sidebar slides in, content stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f5,#1d1816);--paper:light-dark(#ffffff,#27201d);--band:light-dark(#f3e8e7,#2a231f);--blush:light-dark(#f6e8e5,#3b2b2a);--pink:light-dark(#e8c9c0,#5a3b38);--ink:light-dark(#2b2422,#f1e7e0);--brown:light-dark(#5e4a45,#d9b9a5);--soft:light-dark(#7e6d69,#b8a69e);--line:light-dark(#eedcd8,#3a302b);--rose:light-dark(#b0646f,#e9a0aa);--honey:light-dark(#b7802a,#e7b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0}
+a{color:var(--rose)}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100%}
+aside{background:var(--band);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;padding:22px 18px 30px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:11px}
+.grp small{display:block;font-size:12px;color:var(--soft);margin:0 10px 6px;font-weight:500}
+.nav{display:grid;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:9px 10px;cursor:pointer;min-height:42px;font-size:15px}
+.nav button:hover{background:color-mix(in srgb,var(--paper) 60%,transparent)}
+.nav button[aria-current=true]{background:var(--paper);box-shadow:0 0 0 1px var(--line);font-weight:600}
+.gh{justify-content:space-between;font:600 19px 'Cormorant Garamond',serif!important;margin-top:6px}
+.gh em{font:400 18px Jost,sans-serif;font-style:normal;color:var(--soft)}
+.kids{display:grid;gap:2px;padding-left:8px;margin-bottom:4px}
+.nav i{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
+.nav button[aria-current=true] i{background:var(--rose)}
+.field{position:relative}
+.field svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--soft)}
+#nav .sq{width:100%;font:500 16px Jost,sans-serif;padding:11px 12px 11px 40px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);min-height:46px}
+.sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sub button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;min-height:34px}
+.sub button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.top{display:none}
+.mobile{display:none}
+#f2{margin-bottom:16px}
+#q2{width:100%;font:500 17px Jost,sans-serif;padding:13px 14px 13px 42px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);min-height:50px}
+main{padding:28px clamp(16px,3.5vw,44px) 50px;max-width:1220px;width:100%}
+.hello h1{font-size:clamp(34px,5vw,50px)}
+.hello p{color:var(--soft);margin:8px 0 22px;font-size:17px}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.task{background:var(--paper);border:0;border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;padding:0;box-shadow:0 0 0 1px var(--line);transition:transform .2s}
+.task:hover{transform:translateY(-3px)}
+.task .ph{aspect-ratio:4/3.3}
+.task div.t{padding:12px 14px 14px}
+.task b{font:600 24px/1.05 "Cormorant Garamond",serif;display:block}
+.task span{font-size:14px;color:var(--soft)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:16px}
+.head h1{font-size:clamp(30px,4.5vw,42px)}
+.head p{margin:0;color:var(--soft)}
+.ph{aspect-ratio:1;background:#fff;display:grid;place-items:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.m img{object-fit:contain;padding:14%}
+.ph .none{font:italic 500 18px "Cormorant Garamond",serif;color:var(--soft);padding:12px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{aspect-ratio:1;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--paper);border:0;border-radius:22px;padding:0;text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:transform .2s}
+.card:hover{transform:translateY(-2px)}
+.card .ph{aspect-ratio:auto;height:100%}
+.cap{padding:10px 12px 12px}
+.cap b{font:700 19px "Cormorant Garamond",serif;color:var(--rose);display:block;line-height:1}
+.cap span{font-size:14px;display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{color:var(--soft);padding:30px 0;font-size:17px}
+.fiche{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3.5vw,44px);align-items:start}
+.hero{position:sticky;top:max(16px,calc(50vh - min(23vw,280px) - 30px))}
+.hero .ph{border-radius:24px;box-shadow:0 0 0 1px var(--line)}
+.hero.dz .ph{outline:3px dashed var(--pink);outline-offset:6px;opacity:.6}
+.hero.dz::after{content:"Dépose ta photo ici";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--brown);font:600 15px Jost,sans-serif;padding:12px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.12);pointer-events:none}
+.hero .ph img{object-fit:contain}
+.hero .ph.m{background:linear-gradient(#fff,#f7f1ec)}
+.hero small{display:block;color:var(--soft);font-size:13px;margin:8px 4px 0}
+.back{background:none;border:0;font:500 15px Jost,sans-serif;cursor:pointer;padding:6px 0;min-height:40px;margin-bottom:6px}
+.sku{font:700 clamp(46px,7vw,66px)/.95 "Cormorant Garamond",serif;color:var(--rose)}
+.fiche h2{font-size:clamp(26px,4vw,36px);margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.tag{background:var(--blush);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500}
+.tag.hon{background:color-mix(in srgb,var(--honey) 22%,var(--paper));box-shadow:inset 0 0 0 1px var(--honey)}
+.tag.jes{background:var(--band)}
+.ess{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.ess div{background:var(--paper);border-radius:16px;padding:12px 14px;box-shadow:0 0 0 1px var(--line)}
+.ess small{display:block;color:var(--soft);font-size:13px}
+.ess strong{font:600 21px/1.2 Jost,sans-serif;overflow-wrap:anywhere}
+.note{background:var(--blush);border-radius:14px;padding:11px 14px;margin:10px 0;font-size:15px}
+.note.warn{box-shadow:inset 3px 0 0 var(--rose)}
+.sec{background:var(--paper);border-radius:22px;padding:clamp(16px,2.6vw,24px);margin-top:16px;box-shadow:0 0 0 1px var(--line)}
+.sec h3{font-size:26px;margin-bottom:12px}
+.ctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{font-size:13px;color:var(--soft);display:block;margin-bottom:3px}
+select,.ctrl input{width:100%;font:16px Jost,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:46px}
+.result{display:flex;gap:10px 28px;flex-wrap:wrap;align-items:flex-end;margin:18px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+.result small{color:var(--soft);display:block;font-size:13px}
+.big{font:700 clamp(36px,5.5vw,48px)/1 "Cormorant Garamond",serif;color:var(--rose);white-space:nowrap}
+.mid{font:600 26px "Cormorant Garamond",serif;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:7px;box-shadow:0 0 0 1px var(--line)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-bottom:12px}
+.pal button{border:0;background:none;font-size:13px;cursor:pointer;display:grid;justify-items:center;gap:4px;padding:4px 0;min-height:44px}
+.pal i{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 1px var(--line);display:block}
+.pal button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--rose)}
+.small{font-size:14px;color:var(--soft);margin:10px 0 0}
+ul{padding-left:18px;margin:6px 0}
+li{margin:3px 0}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.two .sec{margin-top:0}
+.blend{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.blend span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+.sup{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;align-items:start}
+.sup .sec{margin:0}
+.sup h3{font-size:24px}
+.logo{display:block;width:100%;max-width:236px;margin:2px auto 4px}
+.logo img{width:100%;height:auto}
+@media(prefers-color-scheme:dark){.logo img,.top img{filter:brightness(0) invert(.92)}}
+:root[data-theme=dark] .logo img{filter:brightness(0) invert(.92)}
+.gt{font:600 19px/1.1 "Cormorant Garamond",serif;color:var(--brown);margin:10px 10px 4px;display:block}
+.gh{color:var(--brown)}
+.nav .bq span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav .bq b{flex:none;font:700 16px "Cormorant Garamond",serif;color:var(--rose);font-variant-numeric:lining-nums}
+.nav .upd{margin-top:6px;border:1px dashed var(--brown);color:var(--brown);justify-content:center;font-weight:600}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.chips div{background:var(--blush);border-radius:14px;padding:8px 14px}
+.chips small{display:block;color:var(--soft);font-size:12px}
+.chips strong{font:600 18px/1.2 Jost,sans-serif}
+.drops{margin-top:14px}
+.drops small{display:block;color:var(--soft);font-size:14px;margin-bottom:2px}
+.drops small b{color:var(--ink)}
+.drops .big{white-space:normal}
+.mixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.mrow{display:flex;gap:6px}
+.mrow select{flex:1}
+.pct{display:flex;align-items:center;gap:4px;width:92px;flex:none}
+.pct input{width:100%;font:16px Jost,sans-serif;padding:10px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:46px;text-align:right}
+td.strong{font-weight:600;color:var(--rose)}
+.phup{display:inline-block;margin-top:10px;font-size:14px;color:var(--brown);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;cursor:pointer}
+.phup input{display:none}
+.phup[hidden]{display:none}
+.phup.dz{background:var(--blush);border-style:dashed;border-color:var(--pink)}
+.tile.dz{outline:3px dashed var(--pink);outline-offset:4px}
+.li li.isub,tr.isub td:first-child{padding-left:26px;position:relative}
+.li li.isub::before,tr.isub td:first-child::before{content:"•";position:absolute;left:10px;color:var(--brown);font-size:20px;line-height:1;top:50%;transform:translateY(-55%)}
+.li li.isub::before{top:12px;transform:none}
+.phrow{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:center;margin-top:18px}
+.phz{position:relative;display:block;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.phz input{display:none}
+.phzt{position:absolute;inset:auto 0 0 0;padding:18px;text-align:center;background:linear-gradient(180deg,transparent,rgba(52,34,28,.6));color:#fff;font:600 14px Jost,sans-serif}
+.phzt small{font-weight:400;opacity:.85}
+.phz.dz{outline:3px dashed var(--pink);outline-offset:-3px}.phz.dz .ph{opacity:.55}
+.phtiles .tile{text-transform:none;letter-spacing:0}.phtiles .tgo b{text-transform:none;letter-spacing:0;font:500 clamp(22px,2vw,28px)/1.05 "Cormorant Garamond",serif}.phtiles .tgo{pointer-events:none}
+@media(max-width:700px){.phrow{grid-template-columns:1fr}}
+.nav .bq{gap:8px}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.two2 .sec{margin-top:0}
+.balls{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:14px 8px}
+.balls button{border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:6px;font-size:14px;padding:4px;text-align:center;line-height:1.2}
+.balls i{width:58px;height:58px;border-radius:50%;display:block;box-shadow:0 0 0 1px var(--line)}
+.balls button[aria-pressed=true] i{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--rose)}
+.balls button[aria-pressed=true]{font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer;min-height:40px}
+.pills button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.detail{margin-top:18px;background:var(--blush);border-radius:18px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center}
+.detail h3{font-size:26px;flex-basis:100%}
+.detail small{display:block;color:var(--soft);font-size:13px}
+.detail strong{font:600 20px Jost,sans-serif}
+.detail .sw{width:40px;height:40px;margin:0}
+.drop{border:2px dashed var(--pink);border-radius:22px;background:var(--paper);padding:34px 20px;text-align:center;cursor:pointer;display:block;transition:background .2s}
+.drop.on{background:var(--blush)}
+.hint{display:block;margin-top:6px;background:none;border:0;padding:0;color:var(--brown);font:500 12.5px Jost,sans-serif;text-decoration:underline;cursor:pointer;text-align:left}
+.drop b{font:600 26px "Cormorant Garamond",serif;display:block;color:var(--ink)}
+.drop span{color:var(--soft)}
+.drop input{display:none}
+.prev{max-height:340px;width:auto;margin:14px auto 0;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.tabs button{border:1px solid var(--line);background:var(--bg);border-radius:12px 12px 0 0;padding:8px 14px;cursor:pointer;font:600 17px "Cormorant Garamond",serif;min-height:42px}
+.tabs button[aria-selected=true]{background:var(--paper);border-bottom-color:var(--paper);color:var(--rose)}
+.tabs+.sec{margin-top:-1px;border-top-left-radius:0}
+.badge{display:inline-block;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+.badge.ex{background:color-mix(in srgb,var(--honey) 22%,var(--paper))}
+.badge.nw{background:var(--blush)}
+.btn{border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:11px 20px;font:600 15px Jost,sans-serif;cursor:pointer;min-height:46px}
+.btn.alt{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.ctrl textarea{width:100%;font:15px Jost,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:70px}
+.ctrl .wide{grid-column:1/-1}
+.msg{margin-top:12px;font-size:15px}
+.sku,.cap b,.big,.mid,h1,h2,h3{font-variant-numeric:lining-nums}
+.shade{display:none}
+@media(max-width:900px){
+.two2,.mixes{grid-template-columns:minmax(0,1fr)}
+.top img{height:34px;width:auto}
+.app{grid-template-columns:minmax(0,1fr)}
+.top{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;background:var(--band);padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top,0px));border-bottom:1px solid var(--line)}
+.top b{flex:1;display:flex}
+.menu{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 12px;min-height:42px;cursor:pointer;font-size:15px}
+aside{position:fixed;left:0;top:0;bottom:0;width:min(320px,86vw);z-index:40;transform:translateX(-102%);transition:transform .25s;height:100dvh}
+body.open aside{transform:none;box-shadow:0 0 40px rgba(0,0,0,.25)}
+body.open .shade{display:block;position:fixed;inset:0;background:rgba(40,25,20,.35);z-index:30}
+main{padding-top:18px}
+.mobile{display:block}
+.fiche{grid-template-columns:minmax(0,1fr)}.hero{position:static}.hero .ph{aspect-ratio:4/3.4}
+}
+@media(max-width:440px){.grid,.tasks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ctrl{grid-template-columns:minmax(0,1fr)}.task b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.card,.task,aside{transition:none}.card:hover,.task:hover{transform:none}}
+
+/* ---- v3 : finitions ---- */
+body{font-size:15.5px}
+.ey{display:block;font:500 11px/1.2 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--brown);margin-bottom:8px}
+aside{gap:6px;padding:26px 18px 30px}
+.logo{border:0;background:none;padding:0 4px 14px;cursor:pointer;max-width:250px}
+.nav .home{font-weight:600}
+.gt{font:500 11px/1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--brown);margin:18px 10px 8px}
+.sf{margin:0 2px 2px}
+#nav .sq{background:var(--paper);border-color:transparent;box-shadow:0 1px 2px rgba(74,52,44,.08);min-height:44px;font-size:15px}
+#nav .sq:focus{border-color:var(--rose);outline:none}
+.sep{height:1px;background:color-mix(in srgb,var(--brown) 22%,transparent);margin:18px 10px 6px}
+.gh{font:600 20px 'Cormorant Garamond',serif!important;color:var(--ink)!important;margin-top:0}
+.nav .upd{margin-top:14px}
+main{padding:40px clamp(18px,4vw,56px) 70px;max-width:1240px}
+.hello h1{font-size:clamp(38px,5.4vw,58px);font-weight:500}
+.hello p{margin:10px 0 30px}
+.head{align-items:flex-end;margin-bottom:26px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.head h1{font-size:clamp(34px,4.8vw,50px);font-weight:500}
+.head p{font-size:14px;letter-spacing:.04em}
+/* tuiles accueil / catalogue */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tile{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 22px 44px -30px rgba(74,52,44,.55)}
+.tile .ph{position:absolute;inset:0;aspect-ratio:auto;height:100%}
+.tile .ph img{transition:transform .6s ease}
+.tile:hover .ph img{transform:scale(1.04)}
+.tgo{position:absolute;inset:0;border:0;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;background:linear-gradient(180deg,transparent 45%,rgba(52,34,28,.62));color:#fff}
+.tgo .ey{color:rgba(255,255,255,.85);margin-bottom:4px}
+.tgo b{font:500 clamp(26px,2.6vw,34px)/1.05 "Cormorant Garamond",serif}
+.tgo span:last-child{font-size:13px;opacity:.85;margin-top:4px}
+.tph{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;cursor:pointer;color:var(--ink);opacity:0;transition:opacity .2s}
+.tile:hover .tph,.tph:focus-within{opacity:1}
+.tph svg{width:19px;height:19px}.tph input{display:none}
+/* grille produits : 3 par ligne */
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{position:relative;display:block;border-radius:26px;box-shadow:0 20px 40px -30px rgba(74,52,44,.55);background:#fff}
+.card .ph{position:absolute;inset:0;height:100%}
+.card .ph img{transition:transform .6s ease}
+.card:hover .ph img{transform:scale(1.04)}
+.card:hover{transform:none}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 18px;background:linear-gradient(180deg,transparent,rgba(52,34,28,.6));color:#fff}
+.cap b{color:#fff;font:600 30px/1 "Cormorant Garamond",serif}
+.cap span{font-size:14px;opacity:.92;margin-top:4px}
+.seg{display:inline-flex;gap:4px;padding:4px;background:var(--band);border-radius:999px;margin:-8px 0 24px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 18px;font:500 14px Jost,sans-serif;cursor:pointer;min-height:38px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(74,52,44,.15)}
+/* fiche */
+.fiche{gap:clamp(24px,4vw,56px)}
+.hero .ph{border-radius:32px;box-shadow:0 30px 60px -40px rgba(74,52,44,.6)}
+.back{font-size:14px;letter-spacing:.04em;color:var(--soft)}
+.sku{font-weight:600;font-size:clamp(54px,7.5vw,78px)}
+.fiche h2{font-weight:500;font-size:clamp(28px,3.6vw,38px)}
+.tags{gap:0;margin:12px 0 0}
+.tag,.tag.hon,.tag.jes{background:none!important;box-shadow:none!important;padding:0;border-radius:0;font:500 11px/1.4 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--brown)}
+.tag+.tag::before{content:"·";margin:0 10px;color:var(--pink)}
+.ess,.chips{display:flex;flex-wrap:wrap;gap:16px 0;margin:26px 0 8px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.chips{margin:0 0 20px;padding:0 0 18px;border-top:0}
+.ess div,.chips div{background:none;box-shadow:none;border-radius:0;padding:0 26px;border-left:1px solid var(--line)}
+.ess div:first-child,.chips div:first-child{padding-left:0;border-left:0}
+.ess small,.chips small,.result small,.drops small,label{font:500 10.5px/1.3 Jost,sans-serif!important;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.ess strong,.chips strong{font:500 27px/1.15 "Cormorant Garamond",serif;font-variant-numeric:lining-nums;display:block;margin-top:4px}
+.note{background:color-mix(in srgb,var(--blush) 70%,transparent);border-radius:16px;font-size:14.5px}
+.sec{border-radius:30px;padding:clamp(20px,3vw,32px);margin-top:22px;box-shadow:0 1px 0 var(--line),0 26px 50px -38px rgba(74,52,44,.5)}
+.sec h3{font-weight:500;font-size:30px;margin-bottom:20px}
+.sec h3::after{content:"";display:block;width:34px;height:2px;border-radius:2px;background:var(--pink);margin-top:10px}
+.ctrl{gap:16px 14px}
+label{margin-bottom:6px}
+select,.ctrl input,.pct input,.ctrl textarea{background:color-mix(in srgb,var(--blush) 45%,var(--paper));border:1px solid transparent;border-radius:14px}
+select:focus,.ctrl input:focus,.pct input:focus{border-color:var(--rose);outline:none}
+.result{margin:24px 0 8px;padding-top:20px;gap:14px 34px}
+.mid{font-weight:500;font-size:28px}
+.big{font-weight:600}
+.drops{padding:16px 20px;background:color-mix(in srgb,var(--blush) 55%,var(--paper));border-radius:20px}
+.drops .big{font-size:clamp(32px,4.4vw,42px)}
+th{font:500 10.5px/1.3 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+td{padding:11px 6px}
+/* pages matériaux */
+.two{gap:22px;align-items:start}.two2{gap:22px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.cols3>div>.sec:first-child{margin-top:0}
+.li{list-style:none;padding:0;margin:0}
+.li li{padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+.li li:last-child{border-bottom:0}
+.li a{color:var(--ink);text-decoration:none;font-weight:500}
+.li a:hover{color:var(--rose)}
+.li small{display:block;color:var(--soft);font-size:13px;margin-top:1px}
+.detail{border-radius:22px;padding:20px 24px}
+.pills button{background:color-mix(in srgb,var(--blush) 40%,var(--paper));border-color:transparent}
+@media(max-width:1100px){.tiles,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}.tph{opacity:1}}
+@media(max-width:560px){.tiles,.grid{gap:12px}.cap{padding:30px 12px 12px}.cap b{font-size:22px}.tgo{padding:14px}.tgo b{font-size:22px}.ess div,.chips div{padding:0 14px}.ess strong,.chips strong{font-size:22px}}
+.cap b,.tgo b,.sku,.ess strong,.chips strong,.mid,.big{font-variant-numeric:lining-nums}
+.card .ph.m~.cap,.card .ph:not(:has(img))~.cap{background:linear-gradient(180deg,transparent,rgba(255,255,255,.94) 45%);color:var(--ink)}
+.card .ph.m~.cap b,.card .ph:not(:has(img))~.cap b{color:var(--rose)}
+.ph .none{padding-bottom:30%}
+.ctrl input.ro{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding-left:0;font:500 24px "Cormorant Garamond",serif;color:var(--ink);cursor:default;font-variant-numeric:lining-nums}
+
+.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 14px 6px 10px;border-radius:999px;background:var(--paper);box-shadow:0 1px 3px rgba(74,52,44,.12);color:var(--brown);min-height:36px}
+.back:hover{color:var(--rose)}
+.st{display:block;font:500 10.5px/1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--brown);margin:10px 10px 4px}
+.nav .ss{padding-left:20px;min-height:36px;font-size:14.5px}
+.kids .sf{margin:4px 0 6px}
+.nav .upd{margin-top:28px}
+.sep{margin:14px 10px}
+.balls{grid-template-columns:repeat(11,minmax(0,1fr));gap:18px 6px}
+.balls i{width:50px;height:50px}
+.balls button{font-size:13px}
+.ptab input{width:110px;text-align:right;font:16px Jost,sans-serif;padding:8px 10px;border:1px solid transparent;border-radius:12px;background:color-mix(in srgb,var(--blush) 45%,var(--paper));color:var(--ink)}
+.ptab input:focus{border-color:var(--rose);outline:none}
+.ptab td{vertical-align:middle}.ptab .soft{color:var(--soft);font-size:14px}
+.ptab a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--pink)}
+@media(max-width:1180px){.balls{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.center{text-align:center}
+.pxe input{width:120px;font:16px Jost,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);margin-top:4px}
+.li li{padding:6px 0;line-height:1.3}
+.li small{font-size:12.5px}
+.li .sw{margin-right:8px}
+.sec.wide{margin-top:22px}
+.sec.wide .li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:30px}
+.sec.wide .li li:last-child{border-bottom:1px solid var(--line)}
+.sec.flash{box-shadow:0 0 0 3px var(--pink),0 26px 50px -38px rgba(74,52,44,.5)}
+.cols3>div>.sec{scroll-margin-top:20px}
+@media(max-width:900px){.balls{grid-template-columns:repeat(4,minmax(0,1fr))}.sec.wide .li{grid-template-columns:minmax(0,1fr)}}
+
+.tiles,.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tgo b{font-size:clamp(22px,2vw,28px)}
+.cap b{font-size:25px}
+@media(max-width:1180px){.tiles,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.grid.g3 .cap b{font-size:16px}.grid.g3 .cap span{display:none}}
+.bqb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.bqx{background:color-mix(in srgb,var(--blush) 45%,var(--paper));border-radius:20px;padding:14px}
+.bqh{min-height:74px}
+.bqh select{min-height:40px;padding:6px 10px;font-size:14px;background:var(--paper)}
+.nat{font:500 15px Jost,sans-serif;padding:9px 0}
+.bqn{display:flex;gap:16px;margin:10px 0 6px}
+.bqn small{display:block;font:500 10px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.bqn strong{font:500 24px "Cormorant Garamond",serif;font-variant-numeric:lining-nums}
+.bqx table{font-size:13.5px}.bqx td{padding:6px 2px}
+@media(max-width:1180px){.bqb{grid-template-columns:minmax(0,1fr)}.bqh{min-height:0}}
+.tile .ph.m~.tgo,.tile .ph:not(:has(img))~.tgo{background:linear-gradient(180deg,transparent 40%,rgba(255,255,255,.95) 78%);color:var(--ink)}
+.tile .ph.m~.tgo .ey{color:var(--brown)}
+.bqb{grid-template-columns:minmax(0,1fr)!important}
+.bqx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 22px;align-items:end;padding:16px 20px}
+.bqx table{grid-column:1/-1;margin-top:6px}
+.bqh{min-height:0}.bqn{margin:0}.bqn strong{white-space:nowrap}
+@media(max-width:700px){.bqx{grid-template-columns:minmax(0,1fr)}}
+.fixed{min-height:46px;display:flex;align-items:center;padding:0 14px;border-radius:14px;border:1px dashed var(--line);font:500 16px Jost,sans-serif;color:var(--ink)}
+.ptab input.w{width:150px;text-align:left}.ptab input.w2{width:170px;text-align:left}.ptab input.f{width:100px}
+
+/* Colonne de gauche aux couleurs du logo rond : rose poudré, aquarelle, trait noir, filets blancs */
+:root{--side:light-dark(#f3e8e7,#2a2120);--sideink:light-dark(#2b2422,#f1e7e0);--sidewash:light-dark(#e8c9c0,#4a3230)}
+aside,.top{background:var(--side);color:var(--sideink)}
+aside{background:
+  radial-gradient(120% 55% at 15% 8%,color-mix(in srgb,var(--sidewash) 75%,transparent),transparent 70%),
+  radial-gradient(90% 45% at 90% 55%,color-mix(in srgb,var(--sidewash) 65%,transparent),transparent 70%),
+  radial-gradient(110% 40% at 20% 100%,color-mix(in srgb,var(--sidewash) 70%,transparent),transparent 70%),
+  var(--side);border-right:0;box-shadow:inset -1px 0 0 rgba(255,255,255,.7)}
+aside .sep{background:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.18));height:1.5px}
+aside .nav button{color:var(--sideink)}
+aside .gh em,aside .nav .st{color:light-dark(#6b5a56,#c9b5ae)}
+aside .nav button:hover{background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06))}
+aside .nav button[aria-current=true]{background:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.1));box-shadow:none}
+aside .nav i{background:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.25));box-shadow:0 0 0 1px light-dark(#d9b8ae,transparent)}
+aside .nav button[aria-current=true] i{background:var(--sideink);box-shadow:none}
+aside .nav .upd{border:1.5px dashed light-dark(#2b2422,#f1e7e0);color:var(--sideink);background:light-dark(rgba(255,255,255,.45),transparent)}
+aside .logo img,.top img{filter:brightness(0) opacity(.86)}
+@media(prefers-color-scheme:dark){aside .logo img,.top img{filter:brightness(0) invert(.92)}}
+:root[data-theme=light] aside .logo img,:root[data-theme=light] .top img{filter:brightness(0) opacity(.86)}
+:root[data-theme=dark] aside .logo img,:root[data-theme=dark] .top img{filter:brightness(0) invert(.92)}
+aside input{background:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.06))}
+
+/* Écrans de droite : touches d'aquarelle du logo, très discrètes */
+main{position:relative;isolation:isolate}
+main::before{content:"";position:fixed;inset:0 0 0 290px;z-index:-1;pointer-events:none;background:
+  radial-gradient(38% 30% at 96% 4%,color-mix(in srgb,var(--sidewash) 45%,transparent),transparent 75%),
+  radial-gradient(30% 26% at 70% 100%,color-mix(in srgb,var(--sidewash) 28%,transparent),transparent 75%)}
+@media(max-width:900px){main::before{inset:0}}
+</style>
+</head>
+<body>
+<div class="top"><button class="menu" id="menu" aria-label="Ouvrir le menu">☰ Menu</button><b><img src="logo.png" alt="La Maison de Gabriel"></b></div>
+<div class="shade" id="shade"></div>
+<div class="app">
+<aside id="side">
+<button class="logo" data-go="accueil" aria-label="Accueil"><img src="logo.png" alt="La Maison de Gabriel" width="720" height="229"></button>
+<nav class="nav" id="nav"></nav>
+</aside>
+<main id="main"></main>
+</div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+{
+const FAM={moulee:'Bougie moulée',fondant:'Fondant',coulee:'Bougie coulée en pot jesmonite',support:'Support jesmonite',deco:'Déco jesmonite',bruleur:'Brûleur jesmonite',bouquet:'Bouquet floral'};
+const WAX={mix:'Cire soja',abeille:'Cire abeille',['5050']:'Cire soja + abeille',sojacoco:'100 % soja-coco (pot coulé)'};
+const PRICE={soja:131.9/20000,stab:52.9/5000,abeille:89.9/5000,sojacoco:39.9/5000,parfum:60/500,col:5/10,jpoudre:69.99/12500,jliq:99.99/5000};
+const PM=[['Bois de santal',7],['Abricot Romarin',7],['Violette',10],['Citronnelle',8],['Herbe coupée',10],['Mandarine',10],['Muguet',7],['Crème de soin',8],['Rose anglaise',10],['Mandarine & Bois de santal',7],['Pomme & Cannelle',10],['Thé & Pain d’épices',10],['Bambou',10],['Miel',10],['Agrumes',10],['Mandarine confite',8],['Fruits rouges',10],['Orange',10],['Baies givrées',10],['Rhubarbe & Fraise',10],['Monstres',7],['Esprit gothique',7],['Citrouille blanche',7],['Maléfices',7],['Sorcellerie',7],['La tentatrice',7],['Le bal masqué',6],['L’empereur',6],['Noël blanc',6],['Nuit étoilée',8],['Noël douillet',6],['Canneberge & Gingembre épicé',7],['Arbre de noël',8],['Rhubarbe sauvage et cannelle',6],['Grenade noire',10],['Orange & Canneberge',6],['Canneberge festive',8]];
+const PC=[['Monstres',7],['Esprit gothique',7],['Citrouille blanche',7],['Maléfices',7],['Sorcellerie',7],['Bois de santal',7],['Abricot Romarin',7],['Violette',10],['Citronnelle',8],['Herbe coupée',10],['Mandarine',10],['Muguet',6],['Crème de soin',8],['La tentatrice',7],['Le bal masqué',4],['L’empereur',6],['Noël blanc',4],['Nuit étoilée',8],['Noël douillet',6],['Canneberge & Gingembre épicé',7],['Arbre de noël',8],['Rhubarbe sauvage et cannelle',3],['Rose anglaise',10],['Mandarine & Bois de santal',7],['Grenade noire',10],['Orange & Canneberge',3],['Pomme & Cannelle',6],['Canneberge festive',8],['Thé & Pain d’épices',10],['Bambou',10],['Miel',10],['Agrumes',10],['Mandarine confite',8]];
+const LIB='L’instant bougie',MON='Mondo bougies',CS='Candle Shack',TDB='Terre de bougies';
+const COL=[['Anis',.3,'#c3d65a',LIB,'https://linstant-bougies.com/436-colorant-anis'],['Sable',.4,'#e2c48d',LIB,'https://linstant-bougies.com/698-1634-colorant-sable'],['Terre cuite',.5,'#a8573a',MON,'https://www.mondo-bougies.com/nos-colorants/1756-colorant-pour-bougies-en-grains-terre-cuite-50-g.html'],['Marron',.4,'#6b3f2a',MON,'https://www.mondo-bougies.com/nos-colorants/1041-colorant-pour-bougies-en-grains-marron-5-g.html'],['Bordeaux',.8,'#6e1424',MON,'https://www.mondo-bougies.com/nos-colorants/1502-colorant-pour-bougies-en-grains-bordeaux-50-g.html'],['Fruits rouges (fuchsia)',.4,'#c2245e',TDB,'https://www.terre-de-bougies.com/products/colorant-fuchsia-pour-bougies-n26'],['Rouge',1,'#c8102e',CS,'https://candle-shack.fr/collections/dye/products/bekro-dye-30-6077-red-10g'],['Vert pastel',.3,'#a6dcb0',CS,'https://candle-shack.fr/collections/dye/products/bekro-dye-72-7457-light-green-10g'],['Violet pastel',.3,'#b9a6dc',CS,'https://candle-shack.fr/collections/dye/products/bekro-dye-60-1127-violet-10g'],['Bleu pastel',.3,'#a9cbe6',CS,'https://candle-shack.fr/collections/dye/products/bekro-dye-52-5561-lightblue-10g'],['Rose',.3,'#f2a7bd',CS,'https://candle-shack.fr/collections/dye/products/bekro-dye-35-4131-rose-10g'],['Rouille',.5,'#b5532a',CS,'https://candle-shack.fr/collections/dye/products/bekro-dye-28-1437-rustorange-10g'],['Brun moka',.5,'#8a6a55',TDB,'https://www.terre-de-bougies.com/products/colorant-brun-moka-pour-bougies'],['Turquoise',.5,'#1b9aaa',TDB,'https://www.terre-de-bougies.com/products/colorant-bleu-turquoise-bougies-n40'],['Noir',.8,'#1d1d1f',TDB,'https://www.terre-de-bougies.com/products/colorant-noir-pour-bougies-n43'],['Bleu (foncé)',.3,'#2a4fa0',TDB,'https://www.terre-de-bougies.com/products/colorant-bleu-fonce-pour-bougies-n33'],['Orange',.3,'#f08a24',TDB,'https://www.terre-de-bougies.com/products/colorant-orange-pour-bougies-n23'],['Lilas',.3,'#9b6fc6',TDB,'https://www.terre-de-bougies.com/products/colorant-lilas-pour-bougies-n27'],['Vert',.3,'#2f8a3c',TDB,'https://www.terre-de-bougies.com/products/colorant-vert-pour-bougies-n38'],['Jaune',.4,'#f5cf2d',TDB,'https://www.terre-de-bougies.com/products/colorant-jaune-pour-bougies-n21'],['Jaune or',.4,'#e3a21a',TDB,'https://www.terre-de-bougies.com/products/colorant-jaune-or-pour-bougies-n22'],['Gris',.2,'#9a9a9e',TDB,'https://www.terre-de-bougies.com/products/colorant-gris-pour-bougies-n269'],['Blanc (cire 100 % uniquement)',.3,'#ffffff','','']];
+const JES=[['Naturel','#f4f1ea',[],'jesmonite blanche, sans pigment'],['Noir','#2a2a2a',[['noir',0.6]],'max possible','max'],['Gris','#b8b8b4',[['noir',1],['blanc',5]]],['Terracotta','#b8664a',[['terracotta',12]]],['Latte','#c9b49a',[['latte',2]]],['Chocolat','#6b4a3a',[['chocolat',3]]],['Coade','#d9cdb8',[['coade',4]]],['Abricot','#f0a868',[['abricot',7]]],['Bordeaux','#6e1424',[['rouge',23],['noir',2]]],['Rouge','#cf2a2a',[['rouge',20]]],['Orange','#ee7d2e',[['jaune',7],['rouge',1]]],['Jaune','#e8c63a',[['jaune',2]]],['Rose','#eab5b9',[['rose',1],['blanc',5]]],['Violet','#a99ad3',[['violet',1],['blanc',8]]],['Bleu foncé','#1f4f8f',[['bleu foncé',7]]],['Bleu','#2f8fc8',[['bleu',1.5]]],['Velvet','#9ed3dc',[['bleu',1],['blanc',10]]],['Ducky','#f2d64b',[['ducky',2]]],['Avo','#b9c27a',[['avo',2]]],['Vert','#3ea36c',[['vert',12]]]];
+const DUO=[['Sable + Marron','Sable','Marron'],['Jaune + Orange','Jaune','Orange'],['Rose + Fruits rouges','Rose','Fruits rouges (fuchsia)'],['Violet pastel + Lilas','Violet pastel','Lilas'],['Turquoise + Bleu pastel','Turquoise','Bleu pastel'],['Terre cuite + Rouille','Terre cuite','Rouille'],['Anis + Vert','Anis','Vert'],['Rouge + Sable','Rouge','Sable']];
+const WICK=['n°1 : diamètre max 3 cm','n°2 : 3,1 à 4 cm','n°3 : 4,1 à 5 cm','n°4 : 5,1 à 6 cm','n°5 : 6,1 à 7 cm','n°6 : 7,1 à 8 cm'];
+const TCR=[['TCR 18/10','32–38 mm'],['TCR 21/12','39–50 mm'],['TCR 24/12','51–57 mm'],['TCR 24/14','58–63 mm'],['TCR 27/16','64–75 mm'],['TCR 30/18','76–83 mm'],['TCR 33/18','84–89 mm'],['TCR 33/20','90–95 mm'],['TCR 36/20','96–108 mm'],['TCR 36/22','109–115 mm']];
+
+const PSUP=[["Bois de santal", "Le petit grassois", "https://lepetitgrassois.com/categories/parfums/parfums-non-ufi-a-10/produit/bois-de-santal/", "faible", "80 g"], ["Abricot Romarin", "Le petit grassois", "https://lepetitgrassois.com/categories/bougies/parfums-pour-bougies/produit/abricot-romarin/", "ok", "410 g"], ["Violette", "Le petit grassois", "https://lepetitgrassois.com/categories/parfums/parfums-non-ufi-a-10/produit/violette/", "ok", "400 g"], ["Citronnelle", "Le petit grassois", "https://lepetitgrassois.com/categories/parfums/parfums-non-ufi-a-10/produit/citronnelle/", "ok", "390 g"], ["Herbe coupée", "Le petit grassois", "https://lepetitgrassois.com/categories/parfums/parfums-non-ufi-a-10/produit/herbe-coupee/", "ok", "400 g"], ["Mandarine", "Le petit grassois", "https://lepetitgrassois.com/categories/parfums/parfums-non-ufi-a-10/produit/mandarine/", "ok", "160 g"], ["Muguet", "Le petit grassois", "https://lepetitgrassois.com/categories/parfums/parfums-non-ufi-a-10/produit/muguet/", "ok", "400 g"], ["Crème de soin", "Le petit grassois", "https://lepetitgrassois.com/categories/parfums/parfums-non-ufi-a-10/produit/creme-de-soin/", "ok", "421 g"], ["Rose anglaise", "Candle Shack", "https://candle-shack.fr/products/english-rose", "ok", "341 g"], ["Mandarine & Bois de santal", "Candle Shack", "https://candle-shack.fr/products/mandarin-sandalwood", "ok", "359 g"], ["Thé & Pain d’épices", "Latitude Nature", "https://latitudenature.com/products/parfum-the-pain-depices", "ok", "295 g"], ["Bambou", "Latitude Nature", "https://latitudenature.com/products/parfum-bambou", "ok", "448 g"], ["Miel", "Latitude Nature", "https://pro.lepetitgrassois.com/produit/parfum-pour-bougies-miel/", "ok", "450 g"], ["Agrumes", "Mondo bougies", "https://www.mondo-bougies.com/parfum-pour-bougie/1857-parfum-pour-bougies-agrumes.html", "ok", "460 g"], ["Mandarine confite", "Mondo bougies", "https://www.mondo-bougies.com/parfum-pour-bougie/1989-parfum-pour-bougies-fleur-de-cerisier.html", "ok", "460 g"], ["Pomme & Cannelle", "Terre de bougies", "https://www.terre-de-bougies.com/products/parfum-pour-bougie-pomme-cannelle", "ok", "450 g"], ["Fruits rouges", "Terre de bougies", "https://www.terre-de-bougies.com/products/parfum-pour-bougies-frutos-rojos", "ok", "220 g"], ["Orange", "Terre de bougies", "https://www.terre-de-bougies.com/products/parfum-bougies-orange", "ok", "220 g"], ["Baies givrées", "Terre de bougies", "https://www.terre-de-bougies.com/products/parfum-pour-bougies-baies-givrees", "ok", "220 g"], ["Rhubarbe & Fraise", "Terre de bougies", "https://www.terre-de-bougies.com/products/parfum-pour-bougies-rhubarbe-fraise", "ok", "220 g"]];
+const pkey=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
+const psup=n=>PSUP.find(x=>pkey(x[0])===pkey(n));
+const JSUP=[['Jesmonite AC100 base (poudre) 12,5 kg','https://www.cultura.com/p-jesmo-base-ac100-12-5kg-5414779215735.html','69,99 €'],['Jesmonite AC100 liquide 5 L','https://www.cultura.com/p-jesmo-ac100-liquid-5l-5414779214790.html','99,99 €']];
+
+const MW=[[1,2.50,'https://www.mondo-bougies.com/nos-meches/1549-132-meche-en-coton-pour-cire-de-soja-n-1-longueur-5m-.html'],[2,2.85,'https://www.mondo-bougies.com/nos-meches/1551-134-meche-en-coton-pour-cire-de-soja-n-2-longueur-5m-.html'],[3,2.85,'https://www.mondo-bougies.com/nos-meches/1553-136-meche-en-coton-pour-cire-de-soja-n-3-longueur-5m-.html'],[4,3.25,'https://www.mondo-bougies.com/nos-meches/1555-138-meche-en-coton-pour-cire-de-soja-n-4-longueur-5m-.html'],[5,3.25,'https://www.mondo-bougies.com/nos-meches/1874-608-meche-coton-n-5-bougie-cire-soja.html'],[6,3.25,'https://www.mondo-bougies.com/nos-meches/1875-610-meche-coton-cire-vegetale-n-6.html']];
+const TW={'18/10':6.90,'21/12':6.90,'24/12':6.90,'24/14':6.90,'27/16':6.90,'30/18':6.90,'33/18':6.90,'33/20':6.90,'36/20':7.90,'36/22':7.90};
+const TW_URL='https://www.terre-de-bougies.com/products/meches-tcr-cirees-montees-support';
+const MLEN=0.15;
+function wicks(p){
+  const m=String(p.meche||'');if(!m)return null;
+  if(p.fam==='moulee'){
+    if(m.includes('&'))return m.split('&').map(x=>parseInt(x)).filter(Boolean).map(n=>({lab:'Mèche coton n°'+n,n:1,u:(MW.find(w=>w[0]===n)||[])[1]/5*MLEN,url:(MW.find(w=>w[0]===n)||[])[2]}));
+    const n=parseInt(m),k=(m.match(/x\s*(\d+)/i)||[])[1];if(!n)return null;const w=MW.find(x=>x[0]===n);if(!w)return null;
+    return [{lab:'Mèche coton n°'+n,n:k?+k:1,u:w[1]/5*MLEN,url:w[2]}];
+  }
+  if(p.fam==='coulee'){
+    const t=m.match(/(\d{2})\s*[\/x]\s*(\d{2})/);if(!t)return null;const sz=t[1]+'/'+t[2];if(!TW[sz])return null;
+    const k=(m.match(/x\s*(\d)\b(?!\d)/i)||m.match(/(\d)\s*x\s*(?:TCR\s*)?\d{2}\//i)||[])[1];
+    return [{lab:'Mèche TCR '+sz,n:k?+k:1,u:TW[sz]/50,url:TW_URL}];
+  }
+  return null;
+}
+
+COL.splice(0,COL.length,...COL.filter(c=>!c[0].startsWith('Blanc')));
+PM.splice(0,PM.length,...PM.filter(x=>psup(x[0])));
+PC.splice(0,PC.length,...PC.filter(x=>psup(x[0])));
+
+/* Prix relevés chez les fournisseurs le 28/11/2026 (TTC). Parfums : prix pour 500 ml (ou 500 g). Colorants : [prix, grammes]. */
+const PPRIX0={'Rose anglaise':[54.59,'Candle Shack, flacon 500 g'],'Mandarine & Bois de santal':[85.28,'Candle Shack, flacon 500 g'],'Bambou':[69.71,'Latitude Nature, flacon 500 ml'],'Pomme & Cannelle':[67.80,'Terre de bougies : pas de 500 ml, 2 × 250 ml à 33,90 € (1 L : 84,90 €)'],'Fruits rouges':[67.80,'Terre de bougies : pas de 500 ml, 2 × 250 ml à 33,90 € (1 L : 84,90 €)'],'Orange':[67.80,'Terre de bougies : pas de 500 ml, 2 × 250 ml à 33,90 € (1 L : 84,90 €)'],'Baies givrées':[67.80,'Terre de bougies : pas de 500 ml, 2 × 250 ml à 33,90 € (1 L : 84,90 €)'],'Rhubarbe & Fraise':[67.80,'Terre de bougies : pas de 500 ml, 2 × 250 ml à 33,90 € (1 L : 84,90 €)']};
+const CPRIX0={[TDB]:[3.90,10],[CS]:[2.88,10],[LIB]:[1.59,5]};
+let PRX={};
+const MW0=MW.map(m=>m[1]);
+const URLS={soja:'https://www.terre-de-bougies.com/products/cire-soja-bougies-moulees-galets?variant=45973109866748',abeille:'https://www.terre-de-bougies.com/products/cire-abeille-blanche-naturelle?variant=45973109145852',sojacoco:'https://www.terre-de-bougies.com/products/cire-de-coco-soja-pour-bougie-parfumee?variant=45973157445884',stab:'https://latitudenature.com/products/stabilisateur-de-cristallisation-en-flocons?variant=54833817878909'};
+const pp0=n=>{const j=Object.keys(PPRIX0).find(x=>pkey(x)===pkey(n));return j?PPRIX0[j][0]:null;};
+/* [clé, nom, format, prix par défaut, lien, fournisseur] */
+const PCATS=()=>[
+ ['Cires',[['cire:soja','Cire soja moulée','20 kg',131.90,URLS.soja,TDB],['cire:abeille','Cire d’abeille','5 kg',89.90,URLS.abeille,TDB],['cire:sojacoco','Cire soja-coco','5 kg',39.90,URLS.sojacoco,TDB],['cire:stab','Stabilisateur','5 kg',52.90,URLS.stab,'Latitude Nature']]],
+ ['Colorants cire',COL.map(c=>['col:'+c[0],c[0],(CPRIX0[c[3]]?CPRIX0[c[3]][1]:10)+' g',CPRIX0[c[3]]?CPRIX0[c[3]][0]:null,c[4],c[3]])],
+ ['Parfums',PSUP.map(p=>['parf:'+p[0],p[0],'500 ml',pp0(p[0]),p[2],p[1]])],
+ ['Mèches',MW.map((m,i)=>['meche:'+m[0],'Mèche coton n°'+m[0],'5 m',MW0[i],m[2],MON]).concat([['tcr:std','Mèches TCR 18/10 à 33/20','50 pièces',6.90,TW_URL,TDB],['tcr:big','Mèches TCR 36/20 et 36/22','50 pièces',7.90,TW_URL,TDB]])],
+ ['Jesmonite',[['jes:poudre','Jesmonite AC100 base (poudre)','12,5 kg',69.99,JSUP[0][1],'Cultura'],['jes:liq','Jesmonite AC100 liquide','5 L',99.99,JSUP[1][1],'Cultura']]],
+ ['Pigments jesmonite',JES.filter(c=>c[0]!=='Naturel').map(c=>['pig:'+c[0],c[0],'flacon',null,'',''])],
+ ['Électricité & eau',[['at:elec','Électricité · 20 min de chauffe (≈ 1,5 kW à 0,20 €/kWh)','20 min',0.10,'',''],['at:eau','Eau · 1,5 litre (≈ 4,30 €/m³)','1,5 L',0.01,'','']]],
+ ['Bouquets',[['bq:grands','Grands pots','6 pots'],['bq:petits','Petits pots','12 pots'],['bq:Piques bambou','Piques bambou','lot'],['bq:Papier de soie','Papier de soie','lot'],['bq:Mousse grand','Mousse grand format','lot'],['bq:Mousse petit','Mousse petit format','lot'],['bq:Mousse compo','Mousse composition florale','lot'],['bq:Gypsophiles','Gypsophiles','lot','h']].map(x=>[x[0],x[1],x[2],null,'','',x[3]]).concat(['Beige','Rose','Bleu','Violet','Orange','Rouge','Jaune','Vert'].map(n=>['bq:gyp:'+n,n,'lot',null,'','',1]))]];
+let PALL=null;
+const pitem=k=>{PALL=PALL||PCATS().flatMap(c=>c[1]);return PALL.find(i=>i[0]===k);};
+const pv=k=>{if(PRX[k]>0)return PRX[k];const it=pitem(k);return it?it[3]:null;};
+let FMT={},LNK={},SUPO={};
+const pf=k=>FMT[k]||(pitem(k)||[])[2]||'';
+const pl=k=>{const u=LNK[k]??(pitem(k)||[])[4]??'';return /^https:\/\//.test(u)?u:'';};
+const ps=k=>SUPO[k]||(pitem(k)||[])[5]||'';
+function qty(f){const m=String(f).replace(',','.').match(/([\d.]+)\s*(kg|g|l|ml|m|cm)?\b/i);if(!m)return null;let v=+m[1];const u=(m[2]||'').toLowerCase();if(u==='kg'||u==='l')v*=1000;if(u==='cm')v/=100;return v>0?v:null;}
+const unitP=k=>{const v=pv(k),q=qty(pf(k));return v!=null&&q?v/q:null;};
+const P0={...PRICE};
+function applyPrix(){
+  const set=(f,k)=>{const u=unitP(k);PRICE[f]=u!=null?u:P0[f];};
+  set('soja','cire:soja');set('stab','cire:stab');set('abeille','cire:abeille');set('sojacoco','cire:sojacoco');set('jpoudre','jes:poudre');set('jliq','jes:liq');
+  MW.forEach((m,i)=>{const u=unitP('meche:'+m[0]);m[1]=u!=null?u*5:MW0[i];});
+  Object.keys(TW).forEach(z=>{const u=unitP(z==='36/20'||z==='36/22'?'tcr:big':'tcr:std');if(u!=null)TW[z]=u*50;});
+}
+const pprix=n=>{const s=psup(n);if(!s)return null;const k='parf:'+s[0],v=pv(k);if(v==null)return null;return [v,PRX[k]>0?'prix mis à jour par toi':(Object.keys(PPRIX0).find(x=>pkey(x)===pkey(n))?PPRIX0[Object.keys(PPRIX0).find(x=>pkey(x)===pkey(n))][1]:'')];};
+const pprixG=n=>{const s=psup(n);const u=s&&unitP('parf:'+s[0]);return u!=null&&u?u:PRICE.parfum;};
+const cprix=c=>{const k='col:'+c[0],v=pv(k);return v==null?null:[v,qty(pf(k))||10];};
+const cprixG=c=>{const p=cprix(c);return p?p[0]/p[1]:PRICE.col;};
+
+const ATC=()=>(pv('at:elec')||0)+(pv('at:eau')||0);
+
+const JC={f:1.75,liq:50/175,maxPig:3.5/175};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr=x=>(Math.round(x*10)/10).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const g=x=>fr(x)+' g';
+const eur=x=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const norm=s=>String(s).toUpperCase().replace(/^SKU/,'').replace(/[\s\-_]/g,'').replace(/^([A-Z]+)0*(\d)$/,'$10$2').replace(/^([A-Z]+)O(\d)$/,'$10$2');
+const flat=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const ACT={moulee:{n:'Bougie moulée',g:'Bougie',d:'Par collection',f:['moulee'],by:'col',subcat:1},fondant:{n:'Fondants',g:'Bougie',d:'Fondants parfumés',f:['fondant']},coulee:{n:'Bougie coulée',g:'Bougie',d:'En pot jesmonite',f:['coulee'],by:'col',sub:{Classiques:'Classiques',Thématiques:'Thématiques'}},bouquet:{n:'Bouquet',g:'Bouquet',d:'Bouquets floraux',f:['bouquet']},deco:{n:'Petite déco',g:'Déco',d:'Déco jesmonite',f:['deco']},support:{n:'Support',g:'Déco',d:'Plateaux, vide-poches',f:['support']},bruleur:{n:'Brûleur',g:'Déco',d:'Brûleurs jesmonite',f:['bruleur']}};
+const SC={b:{n:'Bougie',f:['moulee','fondant','coulee']},d:{n:'Déco',f:['deco','support','bruleur']}};
+const SQ={b:'',d:''};let scope='b';
+const TILES=[['moulee','moulee','Bougie moulée','A01'],['fondant','fondant','Fondants','F01'],['coulee~Classiques','coulee','Classiques','C18'],['coulee~Thématiques','coulee','Thématiques','C33'],['bouquet','bouquet','Bouquet','BQ01'],['deco','deco','Petite déco','D09'],['support','support','Support','S07'],['bruleur','bruleur','Brûleur','B01']];
+let TPH={};
+const REF={cire:'Cire',colcire:'Colorants cire',meches:'Mèches',parfums:'Parfums',coljes:'Colorant jesmonite',calc:'Calculator'};
+const openG=new Set();
+const actOf=p=>Object.keys(ACT).find(k=>ACT[k].f.includes(p.fam));
+let P=[],act='',sub='',cur=null,st={},view='home';
+const refSt={col:-1,parf:'',j:null,k:null};
+const $=id=>document.getElementById(id);
+const phHTML=p=>p&&p.ph?`<div class="ph${p.mould?' m':''}"><img src="${esc(p.ph)}" alt="${esc(p.name)}" loading="lazy"></div>`:`<div class="ph"><span class="none">Photo à venir</span></div>`;
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h;};
+function matches(r,q){q=(q||'').trim();if(!q)return r;const n=norm(q),f=flat(q);return r.filter(p=>p.sku.startsWith(n)||p.oldsku===n||flat(p.name).includes(f)||flat(p.col||'').includes(f));}
+function inAct(){const A=ACT[act];let r=P.filter(p=>A.f.includes(p.fam));if(sub)r=r.filter(p=>p[A.by]===sub);return r;}
+function here(){if(view==='fiche'&&cur)return cur.fam==='bouquet'?'sku-'+cur.sku.toLowerCase():'cat';if(view==='act')return 'cat';if(view==='cat')return 'cat';if(view.startsWith('ref-'))return view;if(view==='sup')return 'fournisseurs~'+(supK||'cires');if(view==='upd')return 'update';if(view==='pho')return 'photos';if(view==='prix')return 'prix';return view==='home'?'accueil':'';}
+const srch=k=>`<form class="field sf" data-s="${k}" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q${k}" class="sq" data-s="${k}" type="search" autocomplete="off" enterkeyhint="go" placeholder="SKU ${k==='b'?'bougie':'déco'}" aria-label="Rechercher un SKU ${esc(SC[k].n)}" value="${esc(SQ[k])}"></form>`;
+const FCATS=[['Bougies',[['cires','Cires'],['colorants','Colorants'],['parfums','Parfums'],['meches','Mèches']]],['Jesmonite',[['jesmonite','Jesmonite'],['pigments','Pigments']]],['Bouquets',[['bouquets','Bouquets']]]];
+function buildNav(){
+  const b=(k,t,cls='')=>`<button class="${cls}" data-go="${k}"><i></i>${t}</button>`;
+  const grp=(k,t,inner)=>`<button class="gh" data-g="${k}" aria-expanded="${openG.has(k)}"><span>${esc(t)}</span><em>${openG.has(k)?'−':'+'}</em></button>${openG.has(k)?`<div class="kids">${inner}</div>`:''}`;
+  $('nav').innerHTML=b('accueil','Accueil','home')
+  +`<div class="sep"></div>`
+  +grp('bougie','Bougie',srch('b'))
+  +grp('bouquet','Bouquet',P.filter(p=>p.fam==='bouquet').map(p=>b('sku-'+p.sku.toLowerCase(),esc(p.name))).join(''))
+  +grp('deco','Déco',srch('d'))
+  +`<div class="sep"></div>`
+  +grp('mat','Matériaux bougies',['cire','colcire','meches','parfums'].map(k=>b('ref-'+k,esc(REF[k]))).join(''))
+  +grp('four','Fournisseurs',FCATS.map(([t,L])=>`<span class="st">${esc(t)}</span>`+L.map(([k,n])=>b('fournisseurs~'+k,esc(n),'ss')).join('')).join('')+`<span class="st">Update</span>`+b('prix','Mise à jour prix €','ss'))
+  +`<div class="sep"></div>`
+  +`<button class="gh" data-go="cat"><span>Catalogue</span><em>›</em></button><button class="gh" data-go="ref-calc"><span>Calculette</span><em>›</em></button>`
+  +`<button class="upd" data-go="update">＋ SKU update</button><button class="upd" data-go="photos">＋ Photo update</button>`;
+  side();
+}
+let lastNeed='';
+function side(){
+  const H=here();
+  const need=view==='search'?(scope==='b'?'bougie':'deco'):H.startsWith('sku-bq')?'bouquet':(H.startsWith('ref-')&&H!=='ref-calc')?'mat':(view==='sup'||view==='prix')?'four':'';
+  if(need!==lastNeed){lastNeed=need;if(need&&!openG.has(need)){openG.add(need);buildNav();return;}}
+  document.querySelectorAll('#nav [data-go]').forEach(x=>x.setAttribute('aria-current',x.dataset.go===H));
+}
+const backBtn=()=>`<button class="back" data-back>← Retour</button>`;
+function tileHTML(t,big){
+  const p=P.find(x=>x.sku===t[3]),src=TPH[t[0]];const n=P.filter(x=>{const A=ACT[t[1]];const s=t[0].split('~')[1];return A.f.includes(x.fam)&&(!s||x[A.by]===s);}).length;
+  const img=src?`<div class="ph"><img src="${esc(src)}" alt="" loading="lazy"></div>`:phHTML(p);
+  return `<div class="tile">${img}<button class="tgo" data-go="act-${esc(t[0])}"><span class="ey">${esc(t[0].includes('~')?ACT[t[1]].n:ACT[t[1]].g)}</span><b>${esc(t[2])}</b><span>${n} modèle${n>1?'s':''}</span></button></div>`;
+}
+function home(){
+  const T=TILES;
+  $('main').innerHTML=`<div class="hello"><span class="ey">La Maison de Gabriel</span><h1>Que fais-tu aujourd’hui ?</h1><p>Choisis ton atelier, ou entre directement un SKU à gauche.</p></div><div class="tiles">${T.map(t=>tileHTML(t)).join('')}</div>`;
+}
+function catPage(){
+  $('main').innerHTML=`${backBtn()}<div class="head"><div><span class="ey">Tous les produits</span><h1>Catalogue</h1></div></div><div class="tiles">${TILES.map(t=>tileHTML(t)).join('')}</div>`;
+}
+const cards=r=>r.length?`<div class="grid">${r.map(p=>`<button class="card" data-i="${P.indexOf(p)}">${phHTML(p)}<div class="cap"><b>${esc(p.sku)}</b><span>${esc(p.name)}</span></div></button>`).join('')}</div>`:'<p class="empty">Aucun modèle ne correspond.</p>';
+function actList(){
+  const A=ACT[act];
+  if(A.subcat&&!sub){const C=[...new Set(P.filter(p=>A.f.includes(p.fam)).map(p=>p.col||'Autres'))];
+    const T=C.map(c=>{const L=P.filter(p=>A.f.includes(p.fam)&&(p.col||'Autres')===c);const pk=L.find(p=>p.ph&&!p.mould)||L[0];return [act+'~'+c,act,c,pk&&pk.sku];});
+    $('main').innerHTML=`${backBtn()}<div class="head"><div><span class="ey">${esc(A.g)}</span><h1>${esc(A.n)}</h1></div><p>${C.length} collections</p></div><div class="tiles">${T.map(t=>tileHTML(t)).join('')}</div>`;return;}
+  const r=inAct();
+  $('main').innerHTML=`${backBtn()}<div class="head"><div><span class="ey">${esc(A.subcat?A.n:A.g)}</span><h1>${esc(A.subcat?sub:A.n)}</h1></div><p>${r.length} modèle${r.length>1?'s':''}</p></div>${A.sub?`<div class="seg" role="group">${[['','Tout']].concat(Object.entries(A.sub)).map(([k,v])=>`<button data-sub="${esc(k)}" aria-pressed="${sub===k}">${esc(v)}</button>`).join('')}</div>`:''}${act==='bouquet'?cards(r).replace('class="grid"','class="grid g3"'):cards(r)}`;
+}
+function groups(r){const G={};r.forEach(p=>{const k=p.fam==='fondant'?'Fondants':(p.col||'Autres');(G[k]=G[k]||[]).push(p);});return Object.entries(G).map(([k,L])=>`<section class="box"><div class="boxh"><h3>${esc(k)}</h3><span>${L.length} modèle${L.length>1?'s':''}</span></div>${cards(L)}</section>`).join('');}
+function searchList(){const S=SC[scope],q=SQ[scope],r=matches(P.filter(p=>S.f.includes(p.fam)),q);$('main').innerHTML=`${backBtn()}<div class="head"><div><span class="ey">${esc(S.n)}</span><h1>${q.trim()?'SKU '+esc(q.trim().toUpperCase()):'Tous les modèles'}</h1></div><p>${r.length} modèle${r.length>1?'s':''}</p></div>${cards(r)}`;}
+const g2=x=>x.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' g';
+const gr=r=>/^(Parfum|Colorant|Booster)/.test(r[0])?g2(r[2]):g(r[2]);
+function wickTxt(p){
+  if(p.fam==='moulee')return p.meche?'Taille '+p.meche:'à compléter';
+  if(p.fam==='coulee'){if(!p.meche)return 'à compléter';const t=p.meche.replace(/^Mèche\s*/,'');return /^avec parfum\s*:\s*/.test(t)?t.replace(/^avec parfum\s*:\s*/,'')+' (avec parfum)':t;}
+  return '';
+}
+function recipe(p,eau,wax,parf,col,qty){
+  const cire=eau/1.11*qty,pp=parf?parf[1]/100:0,rows=[];
+  if(wax==='mix')rows.push(['Cire soja moulée',70-pp*100,cire*(.7-pp),PRICE.soja],['Stabilisateur',10,cire*.1,PRICE.stab],['Cire d’abeille',20,cire*.2,PRICE.abeille]);
+  else if(wax==='abeille')rows.push(['Cire d’abeille',100-pp*100,cire*(1-pp),PRICE.abeille]);
+  else if(wax==='5050')rows.push(['Cire soja',(100-pp*100)/2,cire*(1-pp)/2,PRICE.soja],['Cire d’abeille',(100-pp*100)/2,cire*(1-pp)/2,PRICE.abeille]);
+  else rows.push(['Cire soja-coco',100-pp*100,cire*(1-pp),PRICE.sojacoco]);
+  if(parf){rows.push(['Parfum '+parf[0],parf[1],cire*pp,pprixG(parf[0])]);if(p.fam==='fondant')rows.push(['Booster parfum fondants','10 % du parfum',cire*pp*.1,0]);}
+  if(col)rows.push(['Colorant '+col[0],col[1],cire*col[1]/100,cprixG(col)]);
+  return {cire,rows};
+}
+/* ---------- Jesmonite : composite + gouttes selon l'effet ---------- */
+const JI=n=>Math.max(0,JES.findIndex(c=>c[0]===n));
+const MIXDEF={2:[['Naturel',50],['Rose',50]],3:[['Naturel',50],['Rose',25],['Terracotta',25]],4:[['Naturel',40],['Rose',20],['Terracotta',20],['Latte',20]]};
+const jesNew=comp=>({comp,jq:1,eff:'Uni',c1:0,mc:1,mcol:[JI('Rose'),JI('Terracotta'),JI('Latte')],nc:3,mix:MIXDEF[3].map(([n,v])=>[JI(n),v])});
+const MDROPS={1:6,2:3,3:2};
+const dropsOf=(J,C)=>J[4]==='max'?Math.round(C*JC.maxPig*2)+' noir (max possible · '+fr(C*JC.maxPig)+' g)':J[2].length?J[2].map(x=>Math.round(x[1]*C/15)+' '+x[0]).join(' + '):J[0]==='Noir'?fr(C*JC.maxPig)+' g de noir':'aucun pigment';
+const recipe15=J=>J[4]==='max'?'max possible':J[2].length?J[2].map(x=>x[1].toLocaleString('fr-FR')+' '+x[0]).join(' + '):J[0]==='Noir'?fr(15*JC.maxPig)+' g de noir':'aucun pigment';
+const jopts=(sel,skipNat)=>JES.map((c,i)=>skipNat&&i===0?'':`<option value="${i}" ${sel==i?'selected':''}>${esc(c[0])}</option>`).join('');
+const dot=i=>`<i class="dot" style="background:${JES[i][1]}"></i>`;
+function jesUI(S,effs,o={}){
+  if(!effs.includes(S.eff))S.eff=effs[0];
+  const n=Math.max(1,parseInt(S.jq)||1),comp=parseFloat(S.comp)||0,C=comp*n;
+  let h='';
+  if(o.chips&&o.chips.length)h+=`<div class="chips">${o.chips.map(c=>`<div><small>${esc(c[0])}</small><strong>${esc(c[1])}</strong></div>`).join('')}</div>`;
+  h+=`<div class="ctrl">${o.eau?`<div><label for="jeau">Poids en eau du moule (g)</label><input id="jeau" data-jk="eau" type="number" inputmode="decimal" min="0" value="${esc(S.eau??'')}"></div>`:''}
+  ${o.eau?(parseFloat(S.eau)>0?`<div><label for="jcomp">${esc(o.compLabel||'Composite par pièce (g)')}</label><input id="jcomp" type="text" readonly tabindex="-1" class="ro" value="${esc(fr(S.comp))} g"></div>`:''):`<div><label for="jcomp">${esc(o.compLabel||'Composite par pièce (g)')}</label><input id="jcomp" data-jk="comp" type="number" inputmode="decimal" min="0" value="${esc(S.comp)}" placeholder="liquide + poudre"></div>`}
+  <div><label for="jq">Nombre de pièces</label><input id="jq" data-jk="jq" type="number" inputmode="numeric" min="1" value="${n}"></div>
+  ${effs.length>1?`<div><label for="jeff">Effet</label><select id="jeff" data-jk="eff">${effs.map(e=>`<option ${S.eff===e?'selected':''}>${esc(e)}</option>`).join('')}</select></div>`:''}
+  ${S.eff==='Uni'?`<div><label for="jc1">${dot(S.c1)}Couleur</label><select id="jc1" data-jk="c1">${jopts(S.c1)}</select></div>`:''}
+  ${S.eff==='Marbré'?`<div><label for="jc1">${dot(S.c1)}Couleur de fond</label><select id="jc1" data-jk="c1">${jopts(S.c1)}</select></div><div><label for="jmc">Couleurs du marbré</label><select id="jmc" data-jk="mc">${[1,2,3].map(k=>`<option value="${k}" ${S.mc==k?'selected':''}>${k} couleur${k>1?'s':''} (${MDROPS[k]} gouttes chacune)</option>`).join('')}</select></div>${S.mcol.slice(0,S.mc).map((c,i)=>`<div><label for="jk${i}c">${dot(c)}Marbré ${i+1}</label><select id="jk${i}c" data-jk="k${i}c">${jopts(c,1)}</select></div>`).join('')}`:''}
+  ${S.eff==='Créatif'?`<div><label for="jnc">Nombre de couleurs</label><select id="jnc" data-jk="nc">${[2,3,4].map(k=>`<option ${S.nc==k?'selected':''}>${k}</option>`).join('')}</select></div>`:''}</div>`;
+  if(S.eff==='Créatif')h+=`<div class="mixes">${S.mix.map((m,i)=>`<div class="mx"><label for="jm${i}c">${dot(m[0])}Couleur ${i+1}</label><div class="mrow"><select id="jm${i}c" data-jk="m${i}c">${jopts(m[0])}</select><span class="pct"><input id="jm${i}p" data-jk="m${i}p" type="number" inputmode="decimal" min="0" max="100" value="${esc(m[1])}" aria-label="Pourcentage couleur ${i+1}"><b>%</b></span></div></div>`).join('')}</div>`;
+  S._cost=C>0?C*JC.liq*PRICE.jliq+C*(1-JC.liq)*PRICE.jpoudre:0;
+  if(!(C>0))return h+`<div class="note warn">${o.eau?'Saisis le poids en eau du moule pour obtenir le composite et les gouttes.':'Saisis le poids de composite pour obtenir les gouttes de pigment.'}</div>`;
+  h+=`<div class="result"><div><small>Liquide</small><span class="mid">${g(C*JC.liq)}</span></div><div><small>Poudre</small><span class="mid">${g(C*(1-JC.liq))}</span></div><div><small>Composite total</small><span class="mid">${g(C)}</span></div><div><small>Coût estimé</small><span class="mid">${eur(C*JC.liq*PRICE.jliq+C*(1-JC.liq)*PRICE.jpoudre)}</span></div></div>`;
+  if(S.eff==='Uni'){const J=JES[S.c1];h+=`<div class="drops"><small>${dot(S.c1)}${esc(J[0])}</small><span class="big">${esc(dropsOf(J,C))}</span></div>`;}
+  if(S.eff==='Marbré'){const J=JES[S.c1],d=MDROPS[S.mc];
+    h+=`<div class="drops"><small>${dot(S.c1)}Fond · ${esc(J[0])}</small><span class="big">${esc(dropsOf(J,C))}</span></div>`;
+    S.mcol.slice(0,S.mc).forEach(ci=>{const M=JES[ci];h+=`<div class="drops"><small>${dot(ci)}Marbré · ${esc(M[0])}</small><span class="big">${esc(d*n)} goutte${d*n>1?'s':''}</span><small>${M[2].length>1?`du mélange, à préparer pour 15 g de composite : <b>${esc(recipe15(M))}</b>`:`de ${esc(M[2].length?M[2][0][0]:M[0].toLowerCase())}`}${n>1?` · ${d} par pièce`:''}</small></div>`;});}
+  if(S.eff==='Créatif'){const tot=S.mix.reduce((a,m)=>a+(parseFloat(m[1])||0),0);
+    h+=`<div class="scroll"><table><thead><tr><th>Couleur</th><th class="n">%</th><th class="n">Composite</th><th class="n">Gouttes</th></tr></thead><tbody>${S.mix.map(m=>{const c=C*(parseFloat(m[1])||0)/100;return `<tr><td>${dot(m[0])}${esc(JES[m[0]][0])}</td><td class="n">${esc(m[1])} %</td><td class="n">${g(c)}</td><td class="n strong">${esc(dropsOf(JES[m[0]],c))}</td></tr>`;}).join('')}</tbody></table></div>`;
+    if(Math.round(tot)!==100)h+=`<div class="note warn">Le total fait ${esc(fr(tot))} % : ajuste les pourcentages pour arriver à 100 %.</div>`;}
+  return h;
+}
+let JST=null,JRE=null;
+function jesSet(k,v){
+  const S=JST;if(!S)return;
+  if(k==='nc'){S.nc=+v;const d=MIXDEF[S.nc];S.mix=d.map((x,i)=>[S.mix[i]?S.mix[i][0]:JI(x[0]),x[1]]);}
+  else if(/^m\dc$/.test(k))S.mix[+k[1]][0]=+v;
+  else if(/^m\dp$/.test(k))S.mix[+k[1]][1]=v;
+  else if(/^k\dc$/.test(k))S.mcol[+k[1]]=+v;
+  else if(k==='c1'||k==='mc')S[k]=+v;
+  else if(k==='eau'){S.eau=v;S.comp=v>0?Math.round(v*JC.f*10)/10:'';}
+  else S[k]=v;
+}
+/* ---------- Bouquets : 3 recettes fixes ---------- */
+function bqSecs(p){
+  const PL=PM,parf=st.parf>=0?PL[st.parf]:null,cols=[null,COL[st.bc1],COL[st.bc2]];
+  const comp=`<section class="sec"><h3>Composition</h3><ul>${p.fleurs.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></section>`;
+  const boxes=p.parts.map((pt,i)=>{const R=recipe(p,pt[1],st.wax,parf,cols[i],1);return {pt,R,cost:R.rows.reduce((a,r)=>a+r[2]*r[3],0)};});
+  const tot=boxes.reduce((a,b)=>a+b.R.cire,0),cost=boxes.reduce((a,b)=>a+b.cost,0);st._cost=cost;
+  let h=`<section class="sec"><h3>${p.sku==='BQ03'?'Recette composition':'Recette bougie'}</h3><div class="ctrl">
+  <div><label for="wax">Cire</label><select id="wax">${Object.entries(WAX).filter(([k])=>k==='mix'||k==='abeille').map(([k,v])=>`<option value="${k}" ${st.wax===k?'selected':''}>${esc(v)}</option>`).join('')}</select></div>
+  <div><label for="parf">Parfum</label><select id="parf"><option value="-1">Sans parfum</option>${PL.map((x,i)=>`<option value="${i}" ${st.parf==i?'selected':''}>${esc(x[0])} · ${x[1]} %</option>`).join('')}</select></div></div>
+  <div class="result"><div><small>Cire totale à peser</small><span class="big">${g(tot)}</span></div><div><small>Coût estimé</small><span class="mid">${eur(cost)}</span></div></div>
+  <div class="bqb">${boxes.map((b,i)=>`<div class="bqx"><div class="bqh">${i?`<label for="bc${i}"><i class="dot" style="background:${cols[i][2]}"></i>Couleur ${i}</label><select id="bc${i}">${COL.map((c,j)=>`<option value="${j}" ${st['bc'+i]==j?'selected':''}>${esc(c[0])}</option>`).join('')}</select>`:'<label>Naturel</label><div class="nat">Sans colorant</div>'}</div>
+  <div class="bqn"><div><small>Eau</small><strong>${b.pt[1]} g</strong></div><div><small>Cire</small><strong>${g(b.R.cire)}</strong></div></div>
+  <table><tbody>${b.R.rows.map(r=>`<tr><td>${esc(r[0].replace(/^Colorant /,''))}</td><td class="n">${gr(r)}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div></section>`;
+  return p.sku==='BQ03'?comp+h:h+comp;
+}
+/* ---------- Fiche produit ---------- */
+function show(p){
+  cur=p;
+  const je=p.fam==='bouquet'?p.jes:p.eau;
+  st={eau:p.fam==='coulee'?(p.fill??''):(p.eau??''),qty:p.fam==='fondant'&&p.lot?p.lot:1,wax:p.wax,parf:-1,col:-1,duo:0,bc1:Math.max(0,COL.findIndex(c=>c[0]==='Rose')),bc2:Math.max(0,COL.findIndex(c=>c[0].startsWith('Fruits rouges'))),j:jesNew(je?Math.round(je*JC.f*10)/10:'')};
+  try{history.replaceState(null,'','#sku-'+p.sku.toLowerCase());}catch(e){}
+  render();window.scrollTo({top:0,behavior:'auto'});
+}
+function render(){
+  const p=cur;if(!p)return;
+  const candle=['moulee','fondant','coulee','bouquet'].includes(p.fam),jes=['coulee','support','deco','bruleur'].includes(p.fam)||p.jes,pot=p.fam==='coulee';
+  const isBQ=p.fam==='bouquet';
+  const tags=isBQ?[]:[`<span class="tag">${esc(FAM[p.fam])}</span>`];
+  if(p.col&&p.col!=='Bouquets')tags.push(`<span class="tag">${esc(p.col)}</span>`);
+  if(p.wax&&!pot&&!isBQ)tags.push(`<span class="tag ${p.wax==='abeille'?'hon':''}">${esc(WAX[p.wax])}</span>`);
+  const E=[];
+  if(isBQ){}
+  else if(!pot){E.push(['Poids en eau',p.eau!=null?p.eau+' g':'à compléter']);
+    if(candle&&p.eau!=null)E.push(['Poids de cire',g(p.eau/1.11)]);
+    if(p.fam==='moulee')E.push(['Mèche coton',wickTxt(p)]);
+    if(p.fam==='fondant')E.push(['Mèche','aucune'],['Vendu par',p.lot?p.lot+' pièces':'—']);}
+  let h=`<div class="fiche"><div class="hero"><button class="back" data-back>← Retour</button>${phHTML(p,1)}${p.mould&&!p.phx?'<small>Photo du moule (pas encore de photo produit)</small>':''}</div><div>
+  <div class="sku">${esc(p.sku)}</div><h2>${esc(p.name)}</h2>${tags.length?`<div class="tags">${tags.join('')}</div>`:''}
+  ${E.length?`<div class="ess">${E.map(f=>`<div><small>${esc(f[0])}</small><strong>${esc(f[1])}</strong></div>`).join('')}</div>`:''}`;
+  if(p.oldsku)h+=`<div class="note">Nouveau code : anciennement ${esc(p.oldsku)} dans la bible coulée (à corriger dans Canva).</div>`;
+  for(const k of['waxNote','eauNote','lotNote','note','special'])if(p[k])h+=`<div class="note">${esc(p[k])}</div>`;
+  JST=st.j;JRE=render;st._cost=0;st.j._cost=0;
+  const effs=['support','deco'].includes(p.fam)?['Uni','Marbré','Créatif']:isBQ?['Uni']:['Uni','Marbré'];
+  const jesSec=()=>{
+    const title=pot||isBQ?'Pot en jesmonite':'';
+    const je=p.fam==='bouquet'?p.jes:p.eau;
+    return `<section class="sec">${title?`<h3>${title}</h3>`:''}${jesUI(st.j,effs,{chips:pot||isBQ?[['Poids en eau du moule',je!=null?je+' g':'à compléter']]:[]})}</section>`;
+  };
+  if(jes&&(pot||isBQ))h+=jesSec();
+  const totSec=()=>{const J=st.j._cost>0?st.j._cost:0,B=st._cost>0?st._cost:0;if(!(J+B>0))return '';const A=ATC(),d=[J?'Jesmonite '+eur(J):'',B?'Bougie '+eur(B):'',].filter(Boolean).join(' · ')+' (eau + élec inclus)';return `<section class="sec"><div class="drops"><small>Coût total estimé${J&&B?' · jesmonite + bougie':''}</small><span class="big">${esc(eur(J+B+A))}</span><small>${esc(d)}</small></div></section>`;};
+  if(isBQ){h+=bqSecs(p);h+=totSec();h+='</div></div>';$('main').innerHTML=h;if(typeof phupInit==='function')phupInit();return;}
+  if(candle&&!p.special){
+    const PL=pot?PC:PM,isB=p.fam==='bouquet',tot=isB?p.parts.reduce((a,b)=>a+b[1],0):0;
+    h+=`<section class="sec"><h3>Recette bougie</h3>`;
+    if(pot)h+=`<div class="chips"><div><small>Bougie</small><strong>${p.fill!=null?esc(p.fill)+' g d’eau':'à compléter'}</strong></div><div><small>Mèche TCR</small><strong>${esc(wickTxt(p))}</strong></div></div>`;
+    h+=`<div class="ctrl">
+    <div><label for="eau">${pot?'Poids en eau de la bougie (g)':isB?'Eau totale (g)':'Poids en eau (g)'}</label><input id="eau" type="number" inputmode="decimal" min="0" value="${esc(isB?tot:st.eau)}" ${isB?'readonly':''} placeholder="à saisir"></div>
+    <div><label for="qty">${p.fam==='fondant'?'Nombre de fondants':'Quantité'}</label><input id="qty" type="number" inputmode="numeric" min="1" value="${st.qty}"></div>
+    ${pot?'':`<div><label for="wax">Cire</label><select id="wax">${Object.entries(WAX).filter(([k])=>k!=='sojacoco'&&(k!=='5050'||p.wax==='5050')).map(([k,v])=>`<option value="${k}" ${st.wax===k?'selected':''}>${esc(v)}</option>`).join('')}</select></div>`}
+    <div><label for="parf">Parfum</label><select id="parf"><option value="-1">Sans parfum</option>${PL.map((x,i)=>`<option value="${i}" ${st.parf==i?'selected':''}>${esc(x[0])} · ${x[1]} %</option>`).join('')}</select></div>
+    ${isB?`<div><label for="duo">Duo de couleurs (+ blanc)</label><select id="duo">${DUO.map((d,i)=>`<option value="${i}" ${st.duo==i?'selected':''}>${esc(d[0])}</option>`).join('')}</select></div>`:
+    `<div><label for="col">Couleur</label><select id="col"><option value="-1">Naturel</option>${COL.map((c,i)=>`<option value="${i}" ${st.col==i?'selected':''}>${esc(c[0])} · ${c[1]} %</option>`).join('')}</select></div>`}</div>`;
+    const eau=isB?tot:parseFloat(st.eau),parf=st.parf>=0?PL[st.parf]:null,col=st.col>=0&&!isB?COL[st.col]:null;
+    if(!(eau>0))h+=`<div class="note warn">Le poids en eau n’est pas encore dans la bible : saisis-le ci-dessus pour obtenir la recette.</div>`;
+    else{
+      const R=recipe(p,eau,pot?'sojacoco':st.wax,parf,col,st.qty||1);
+      if(isB){const d=DUO[st.duo],c1=COL.find(c=>c[0]===d[1]),c2=COL.find(c=>c[0]===d[2]);
+        p.parts.forEach((pt,i)=>{const c=i===1?c1:i===2?c2:null;if(c)R.rows.push([`Colorant ${c[0]} (${pt[0].toLowerCase()})`,c[1],pt[1]/1.11*(st.qty||1)*c[1]/100,cprixG(c)]);});}
+      const W=wicks(p),q=st.qty||1,wc=W?W.reduce((a,w)=>a+w.n*w.u,0)*q:0;
+      const cost=R.rows.reduce((a,r)=>a+r[2]*r[3],0)+wc;st._cost=cost;
+      h+=`<div class="result"><div><small>Cire à peser</small><span class="big">${g(R.cire)}</span></div><div><small>Coût estimé</small><span class="mid">${eur(cost)}</span></div></div>
+      <div class="scroll"><table><thead><tr><th>Ingrédient</th><th class="n">%</th><th class="n">Grammes</th></tr></thead><tbody>
+      ${R.rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${typeof r[1]==='number'?esc(r[1].toLocaleString('fr-FR'))+' %':esc(r[1])}</td><td class="n">${gr(r)}</td></tr>`).join('')}</tbody></table></div>`;
+      if(isB)h+=`<p class="small">Eau par couleur : ${p.parts.map(pt=>esc(pt[0])+' '+pt[1]+' g').join(' · ')}.</p>`;
+    }
+    h+='</section>';
+  }
+  if(p.fam==='bouquet')h+=`<section class="sec"><h3>Composition</h3><ul>${p.fleurs.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><p class="small">Moules : grande pivoine 90 g · grande rose 60 g · marguerite 30 g · tulipe 35 g · papillon 12 g · ensemble petites roses 85 g (poids en eau).</p></section>
+  <section class="sec"><h3>Matériel</h3><ul>${p.mat.map(m=>`<li>${esc(m[0])} · ${esc(m[1])} · <a href="${esc(m[2])}" target="_blank" rel="noopener">lien</a></li>`).join('')}</ul></section>`;
+  if(jes&&!pot)h+=jesSec();
+  h+=totSec();
+  h+='</div></div>';
+  $('main').innerHTML=h;
+  if(typeof phupInit==='function')phupInit();
+}
+
+function refPage(k){
+  let h=backBtn()+(k==='calc'?`<div class="head"><div><span class="ey">Jesmonite</span><h1>Calculette</h1></div></div>`:`<div class="head"><div><span class="ey">Matériaux bougies</span><h1>${esc(REF[k])}</h1></div></div>`);
+  if(k==='cire'){
+    const B=[['Bougie moulée · soja + abeille',[['Cire soja moulée',70,'#efe3cf'],['Stabilisateur',10,'#cdbfae'],['Cire d’abeille',20,'#6b4a3a']],'Avec parfum, la cire soja baisse du % de parfum (ex. parfum 8 % : soja 62 %). Fondants : booster parfum = 10 % du parfum.'],['100 % cire d’abeille',[['Cire d’abeille',100,'#6b4a3a']],'Avec parfum : abeille = 100 % − % de parfum.'],['50 % abeille / 50 % soja · T14 et T15 uniquement',[['Cire soja',50,'#efe3cf'],['Cire d’abeille',50,'#6b4a3a']],'Avec parfum : les deux cires se partagent (100 − parfum) %. En version chocolat, + 0,5 % de colorant.'],['Bougie coulée · 100 % soja-coco',[['Cire soja-coco',100,'#f3ebdc']],'Sans stabilisateur. Avec parfum : soja-coco = 100 % − % de parfum (ex. parfum 8 % : soja-coco 92 %). Mèches TCR.']];
+    h+=`<div class="two2">${B.map(b=>`<div class="sec"><h3>${esc(b[0])}</h3><div class="blend">${b[1].map(x=>`<span style="width:${x[1]}%;background:${x[2]}"></span>`).join('')}</div><div class="legend">${b[1].map(x=>`<span><span class="sw" style="background:${x[2]}"></span>${esc(x[0])} ${x[1]} %</span>`).join('')}</div><p class="small">${esc(b[2])}</p></div>`).join('')}</div>
+    <div class="sec"><h3>Prix des cires</h3><table><tbody>${[["cire:soja","Cire soja moulée","20 kg"],["cire:stab","Stabilisateur (bougies moulées)","5 kg"],["cire:abeille","Cire d’abeille","5 kg"],["cire:sojacoco","Cire soja-coco","5 kg"]].map(x=>`<tr><td>${esc(x[1])}</td><td class="n">${esc(eur(pv(x[0])))} / ${x[2]}</td></tr>`).join("")}</tbody></table></div>`;
+  }
+  if(k==='colcire'){const c=COL[refSt.col],pr=c&&cprix(c);
+    h+=`<div class="sec"><div class="balls">${COL.map((c,i)=>`<button data-rc="${i}" aria-pressed="${refSt.col===i}"><i style="background:${c[2]}"></i>${esc(c[0])}</button>`).join('')}</div>
+    ${c?`<div class="detail"><span class="sw" style="background:${c[2]}"></span><h3 style="flex-basis:auto">${esc(c[0])}</h3><div><small>Dosage</small><strong>${esc(c[1].toLocaleString('fr-FR'))} % du poids de cire</strong></div><div><small>Fournisseur</small><strong>${esc(c[3]||'à compléter')}</strong></div><div><small>Prix</small><strong>${pr?esc(eur(pr[0]))+' les '+pr[1]+' g':'à saisir'}</strong></div></div>`:'<p class="small center">Clique sur une couleur pour voir son dosage, son fournisseur et son prix.</p>'}</div>`;}
+  if(k==='calc'){
+    if(!refSt.k){refSt.k=jesNew('');refSt.k.eau='';}JST=refSt.k;JRE=()=>refPage('calc');
+    h+=`<div class="two"><div class="sec"><h3>Calculer</h3>${jesUI(refSt.k,['Uni','Marbré','Créatif'],{eau:1,compLabel:'Composite par pièce (g)'})}</div>
+    <div class="sec"><h3>Toutes les recettes</h3><table><thead><tr><th>Couleur</th><th>Pour 15 g de composite</th></tr></thead><tbody>${JES.map(c=>`<tr><td><span class="sw" style="background:${c[1]}"></span>${esc(c[0])}</td><td>${c[4]==='max'?'max possible':c[2].length?esc(c[2].map(x=>x[1].toLocaleString('fr-FR')+' '+x[0]).join(' + ')):esc(c[3])}</td></tr>`).join('')}</tbody></table></div></div>`;
+  }
+  if(k==='meches')h+=`<div class="two"><div class="sec"><h3>Mèches coton · bougies moulées</h3><p class="small" style="margin:0 0 8px">Mondo bougies, bobine de 5 m, environ 15 cm par mèche.</p><table><thead><tr><th>Taille</th><th>Diamètre</th><th class="n">5 m</th><th class="n">Par mèche</th></tr></thead><tbody>${WICK.map((w,i)=>{const [a,b]=w.split(' : ');const m=MW[i];return `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="n">${esc(eur(m[1]))}</td><td class="n">${esc(eur(m[1]/5*MLEN))}</td></tr>`;}).join('')}</tbody></table></div>
+    <div class="sec"><h3>Mèches TCR · bougies coulées</h3><p class="small" style="margin:0 0 8px">Terre de bougies, paquet de 50. Choix selon le diamètre du pot.</p><table><thead><tr><th>Taille</th><th>Diamètre</th><th class="n">50 pièces</th><th class="n">Pièce</th></tr></thead><tbody>${TCR.map(t=>{const z=t[0].replace('TCR ','');return `<tr><td>${esc(t[0])}</td><td>Ø ${esc(t[1])}</td><td class="n">${esc(eur(TW[z]))}</td><td class="n">${esc(eur(TW[z]/50))}</td></tr>`;}).join('')}</tbody></table></div></div>`;
+  if(k==='parfums'){
+    const names=[...new Set(PM.map(x=>x[0]).concat(PC.map(x=>x[0])))].sort((a,b)=>a.localeCompare(b,'fr'));
+    const n=refSt.parf,s=n&&psup(n),dm=PM.find(x=>x[0]===n),dc=PC.find(x=>x[0]===n),pr=n&&pprix(n);
+    h+=`<div class="sec"><div class="pills">${names.map(x=>`<button data-rp="${esc(x)}" aria-pressed="${n===x}">${esc(x)}</button>`).join('')}</div>
+    ${n?`<div class="detail"><h3>${esc(n)}</h3><div><small>Bougie moulée / Bougie coulée</small><strong>${dm&&dc&&dm[1]!==dc[1]?esc(dm[1])+' % / '+esc(dc[1])+' %':esc((dm||dc)[1])+' %'}</strong></div><div><small>Fournisseur</small><strong>${esc(s?s[1]:'—')}</strong></div><div><small>Prix (${esc(pf('parf:'+(s?s[0]:n)))})</small><strong>${pr?esc(eur(pr[0])):'à saisir'}</strong></div>${pr?`<p class="small" style="flex-basis:100%;margin:0">${esc(pr[1])}</p>`:''}</div>`:'<p class="small center">Clique sur un parfum pour voir son dosage, son fournisseur et son prix.</p>'}</div>`;
+  }
+  $('main').innerHTML=h;
+}
+function prixPage(){
+  const dis=DB?'':'disabled';
+  $('main').innerHTML=`${backBtn()}<div class="head"><div><span class="ey">Update</span><h1>Mise à jour prix €</h1></div><p id="pmsg">${DB?'Tout ce que tu changes ici se met à jour partout.':'Connecte-toi pour enregistrer.'}</p></div>
+  ${PCATS().map(([t,L])=>`<section class="sec"><h3>${esc(t)}</h3><div class="scroll"><table class="ptab"><thead><tr><th>Article</th><th>Fournisseur</th><th>Lien</th><th class="n">Format</th><th class="n">Prix €</th></tr></thead><tbody>${L.map(i=>{const k=i[0],u=pl(k);if(i[6]==='h')return `<tr><td colspan="5">${esc(i[1])}</td></tr>`;return `<tr${i[6]?' class="isub"':''}><td>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(i[1])}</a>`:esc(i[1])}</td><td><input class="w" data-sk="${esc(k)}" data-pn="${esc(i[1])}" value="${esc(ps(k))}" placeholder="à compléter" ${dis} aria-label="Fournisseur ${esc(i[1])}"></td><td><input class="w2" data-lk="${esc(k)}" data-pn="${esc(i[1])}" value="${esc(LNK[k]??i[4]??'')}" placeholder="https://…" ${dis} aria-label="Lien ${esc(i[1])}"></td><td class="n"><input class="f" data-fk="${esc(k)}" data-pn="${esc(i[1])}" value="${esc(pf(k))}" ${dis} aria-label="Format ${esc(i[1])}"></td><td class="n"><input type="text" inputmode="decimal" data-pk="${esc(k)}" data-pn="${esc(i[1])}" value="${pv(k)!=null?esc(String(pv(k)).replace('.',',')):''}" placeholder="à saisir" ${dis} aria-label="Prix ${esc(i[1])}"></td></tr>`;}).join('')}</tbody></table></div></section>`).join('')}`;
+}
+const SUPT={cires:['Bougies','Cires',0],colorants:['Bougies','Colorants cire',1],parfums:['Bougies','Parfums',2],meches:['Bougies','Mèches',3],jesmonite:['Jesmonite','Jesmonite',4],pigments:['Jesmonite','Pigments jesmonite',5],bouquets:['Bouquets','Matériel bouquets',7]};
+function supPage(){
+  const T=SUPT[supK]||SUPT.cires,L=PCATS()[T[2]][1];
+  $('main').innerHTML=`${backBtn()}<div class="head"><div><span class="ey">Fournisseurs · ${esc(T[0])}</span><h1>${esc(T[1])}</h1></div><p>Prix et liens : Mise à jour prix €</p></div>
+  <div class="sec ${L.length>6&&T[0]!=='Bouquets'?'wide':''}" style="margin-top:0"><ul class="li">${L.map(i=>i[6]==='h'?`<li>${esc(i[1])}</li>`:`<li${i[6]?' class="isub"':''}>${esc(i[1])}<small>${esc(ps(i[0])||'fournisseur à compléter')}${T[0]==='Bouquets'&&pf(i[0])?' · '+esc(pf(i[0])):''}</small></li>`).join('')}</ul></div>`;
+  window.scrollTo(0,0);
+}
+/* ---------- Sauvegarde (base de l'appli), photos et lecture des pages ---------- */
+let DB=null,ASSETS=null,SAMPLE=null;const OV={};
+const FIELDS=['sku','name','fam','col','eau','fill','meche','wax','lot','note','ph'];
+function applyOv(d){
+  const o={};FIELDS.forEach(k=>{if(d[k]!==undefined&&d[k]!==null&&d[k]!=='')o[k]=d[k];});
+  if(!o.sku)return;o.sku=norm(o.sku);OV[o.sku]=Object.assign(OV[o.sku]||{},o);
+  if(o.ph&&!String(o.ph).startsWith('/_blob/')&&!/^https:\/\//.test(o.ph))delete o.ph;
+  if(o.fam&&!FAM[o.fam])delete o.fam;if(o.wax&&!WAX[o.wax])delete o.wax;
+  for(const k of['eau','fill','lot'])if(o[k]!=null){o[k]=parseFloat(o[k]);if(!(o[k]>0))delete o[k];}
+  let p=P.find(x=>x.sku===o.sku);
+  if(!p){p={sku:o.sku,name:o.sku,fam:'moulee',col:'',doc:''};P.push(p);}
+  Object.assign(p,o);p.name=nice(p.name);if(o.ph){p.mould=false;p.phx=true;}
+}
+async function saveOv(sku,data){
+  if(!DB)throw new Error('db');
+  const body=Object.assign({},OV[sku]||{},data,{sku,updatedAt:new Date().toISOString()});
+  await DB.doc('fiches/'+sku).set(body);applyOv(body);
+}
+async function shrink(file,max=1400){
+  const img=await createImageBitmap(file);const r=Math.min(1,max/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return await new Promise(res=>c.toBlob(res,'image/jpeg',.86));
+}
+async function uploadPhoto(file){const b=await shrink(file);const a=await ASSETS.upload(b);return a.url||('/_blob/'+a.id);}
+function phupInit(){
+  const l=$('phup');if(!l||!cur)return;l.hidden=!(ASSETS&&DB);
+  const up=async f=>{if(!f||!/^image\//.test(f.type))return;const p=cur;l.firstChild.textContent='Envoi…';
+    try{const url=await uploadPhoto(f);await saveOv(p.sku,{ph:url});if(cur===p)render();}catch(err){l.firstChild.textContent='Échec, réessaie';}};
+  $('phfile').onchange=e=>up(e.target.files[0]);
+  if(!(ASSETS&&DB))return;
+  const hz=document.querySelector('.hero');if(!hz)return;hz.classList.add('dzok');
+  hz.ondragover=e=>{e.preventDefault();hz.classList.add('dz');};
+  hz.ondragleave=e=>{if(!hz.contains(e.relatedTarget))hz.classList.remove('dz');};
+  hz.ondrop=e=>{e.preventDefault();hz.classList.remove('dz');up(e.dataTransfer.files[0]);};
+}
+async function boot(){
+  [DB,ASSETS,SAMPLE]=[SB_DB,SB_ASSETS,LOCAL_READ];
+  if(DB){try{const snap=await Promise.race([DB.collection('fiches').get(),new Promise((_,rj)=>setTimeout(()=>rj('t'),10000))]);snap.docs.forEach(d=>applyOv(d.data()||{}));}catch(e){}
+    try{const t=await DB.doc('reglages/photos').get();if(t.exists)TPH=Object.assign({},t.data());}catch(e){}
+    try{const t=await DB.doc('reglages/prix').get();if(t.exists){const d=t.data();PRX=Object.assign({},d.prx||{});FMT=Object.assign({},d.fmt||{});LNK=Object.assign({},d.lnk||{});SUPO=Object.assign({},d.sup||{});for(const [k,v] of Object.entries(d.parf||{}))if(!(('parf:'+k) in PRX))PRX['parf:'+k]=v;for(const [k,v] of Object.entries(d.col||{}))if(!(('col:'+k) in PRX))PRX['col:'+k]=v;applyPrix();}}catch(e){}}
+  if(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  buildNav();if(view==='fiche'&&cur)render();else route();
+}
+/* ---------- Photo update ---------- */
+const PH={sku:'',msg:'',busy:false};
+function phoPage(){
+  const ok=ASSETS&&DB,n=norm(PH.sku||''),p=n?P.find(x=>x.sku===n):null;
+  let h=`${backBtn()}<div class="head"><h1>Photo update</h1><p>Change la photo d’un produit ou d’une catégorie</p></div>`;
+  if(!ok)h+=`<div class="note warn">Le changement de photo n’est pas disponible : reconnecte-toi.</div>`;
+  h+=`<section class="sec"><h3>Photo d’un produit</h3><div class="ctrl"><div><label for="phsku">SKU</label><input id="phsku" type="text" list="phlist" value="${esc(PH.sku)}" placeholder="ex. A01" autocomplete="off"><datalist id="phlist">${P.map(x=>`<option value="${esc(x.sku)}">${esc(x.name)}</option>`).join('')}</datalist></div></div>`;
+  if(p)h+=`<div class="phrow"><div class="phz" id="phz">${phHTML(p)}<span class="phzt">${PH.busy?'Envoi…':'Glisse la nouvelle photo ici'}</span></div><div><div class="sku">${esc(p.sku)}</div><h2>${esc(p.name)}</h2><p class="small">${esc(FAM[p.fam]||'')}${p.col?' · '+esc(p.col):''}</p><p><button class="btn alt" data-go="sku-${esc(p.sku.toLowerCase())}">Voir la fiche</button></p></div></div>`;
+  else if(n)h+=`<p class="small">Aucun produit ${esc(n)}.</p>`;
+  if(PH.msg)h+=`<p class="msg">${esc(PH.msg)}</p>`;
+  const ptile=x=>{const q=P.find(y=>y.sku===x[3]),src=TPH[x[0]];return `<div class="tile" data-tile="${esc(x[0])}">${src?`<div class="ph"><img src="${esc(src)}" alt="" loading="lazy"></div>`:phHTML(q)}<span class="tgo"><b>${esc(x[2])}</b></span></div>`;};
+  const A=ACT.moulee,C=[...new Set(P.filter(q=>A.f.includes(q.fam)).map(q=>q.col||'Autres'))],CT=C.map(c=>{const L=P.filter(q=>A.f.includes(q.fam)&&(q.col||'Autres')===c);const pk=L.find(q=>q.ph&&!q.mould)||L[0];return ['moulee~'+c,'moulee',c,pk&&pk.sku];});
+  h+=`</section><section class="sec"><h3>Photos de l’accueil et du catalogue</h3><p class="small">Glisse une photo sur la case à changer.</p><div class="tiles phtiles">${TILES.map(ptile).join('')}</div></section>
+  <section class="sec"><h3>Collections · bougies moulées</h3><div class="tiles phtiles">${CT.map(ptile).join('')}</div></section>`;
+  $('main').innerHTML=h;
+}
+async function phoUp(f){
+  const p=P.find(x=>x.sku===norm(PH.sku||''));if(!p||!f||!/^image\//.test(f.type)||!ASSETS||!DB)return;
+  PH.busy=true;PH.msg='';phoPage();
+  try{const url=await uploadPhoto(f);await saveOv(p.sku,{ph:url});PH.msg=`Photo de ${p.sku} mise à jour.`;}catch(e){PH.msg='L’envoi a échoué, réessaie.';}
+  PH.busy=false;phoPage();
+}
+/* ---------- SKU update ---------- */
+const U={file:null,url:'',tabs:[],t:0,busy:false,msg:''};
+const blank=()=>({sku:'',name:'',fam:'moulee',col:'',eau:'',fill:'',meche:'',wax:'',lot:'',note:'',photo:null,photoName:'',skuAuto:true,colNew:false,nameRead:''});
+const plain=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+/* Écrit le nom comme les autres fiches : majuscule au début, le reste en minuscules, tailles (S, M, L, XL…) en majuscules, apostrophe typographique */
+function nice(s){s=String(s||'').replace(/\s+/g,' ').trim().replace(/'/g,'’');if(!s)return '';s=s.toLowerCase().replace(/(^|\s)(xxs|xs|s|m|l|xl|xxl|xxxl)(?=\s|$)/g,(a,b,c)=>b+c.toUpperCase()).replace(/\bno[eë]l\b/g,'Noël').replace(/\bp[aâ]ques\b/g,'Pâques').replace(/\bhalloween\b/g,'Halloween');return s.charAt(0).toUpperCase()+s.slice(1);}
+const allSku=()=>new Set(P.map(p=>p.sku).concat(U.tabs.map(x=>x.sku?norm(x.sku):'')));
+const colsOf=fam=>[...new Set(P.filter(p=>p.fam===fam&&p.col).map(p=>p.col))].sort((a,b)=>a.localeCompare(b,'fr'));
+const colMatch=(fam,c)=>{const k=plain(c);if(!k)return '';return colsOf(fam).find(x=>plain(x)===k)||[...new Set(P.map(p=>p.col).filter(Boolean))].find(x=>plain(x)===k)||'';};
+function suggestSku(T){
+  const hasCols=colsOf(T.fam).length>0;
+  if(hasCols&&!T.col)return '';
+  const same=P.filter(p=>p.fam===T.fam&&(!T.col||p.col===T.col));
+  let pre='';
+  if(same.length){const c={};same.forEach(p=>{const k=p.sku.replace(/\d.*$/,'');c[k]=(c[k]||0)+1;});pre=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];}
+  else if(T.col)pre=plain(T.col).replace(/[^a-z]/g,'').charAt(0).toUpperCase();
+  if(!pre)return '';
+  const used=allSku();let n=0;P.forEach(p=>{const m=p.sku.match(new RegExp('^'+pre+'(\\d+)$'));if(m)n=Math.max(n,+m[1]);});
+  let s;do{n++;s=pre+String(n).padStart(2,'0');}while(used.has(s)&&s!==norm(T.sku||''));
+  return s;
+}
+function autoSku(T){if(!T.sku||T.skuAuto){T.sku=suggestSku(T);T.skuAuto=true;}}
+function updPage(){
+  if(!U.tabs.length)U.tabs=[blank()];
+  const T=U.tabs[U.t]||U.tabs[0],ex=T.sku&&P.find(p=>p.sku===norm(T.sku));
+  const sel=(id,opts,v)=>`<select id="${id}" data-uk="${id.slice(1)}">${opts.map(([k,t])=>`<option value="${esc(k)}" ${v===k?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+  const inp=(id,lab,v,type='text',cls='')=>`<div class="${cls}"><label for="${id}">${lab}</label><input id="${id}" data-uk="${id.slice(1)}" type="${type}" ${type==='number'?'inputmode="decimal" min="0"':''} value="${esc(v)}"></div>`;
+  let h=`${backBtn()}<div class="head"><h1>SKU update</h1><p>Ajoute ou mets à jour un modèle</p></div>`;
+  if(!DB)h+=`<div class="note warn">L’enregistrement n’est pas disponible : reconnecte-toi.</div>`;
+  h+=`<label class="drop" id="drop"><b>Glisse ici une page de ton catalogue</b><span>PDF, JPG ou PNG · ou clique pour choisir</span><input type="file" id="ufile" accept="image/*,application/pdf"></label>`;
+  if(U.url)h+=`<img class="prev" src="${esc(U.url)}" alt="Page du catalogue">`;
+  if(U.file)h+=`<p style="text-align:center;margin:14px 0 0">${SAMPLE?`<button class="btn" id="uread" ${U.busy?'disabled':''}>${U.busy?'Lecture de la page en cours…':'Relire la page'}</button>`:'<span class="small">Remplis les onglets ci-dessous à partir de la page.</span>'}</p>`;
+  if(U.msg)h+=`<p class="msg" style="text-align:center">${esc(U.msg)}</p>`;
+  h+=`<div class="tabs" role="tablist">${U.tabs.map((t,i)=>`<button role="tab" data-ut="${i}" aria-selected="${i===U.t}">${esc(t.sku?norm(t.sku):'Nouveau')}</button>`).join('')}<button data-ut="new" aria-label="Ajouter un modèle">＋</button></div>
+  <div class="sec">${T.sku?`<span class="badge ${ex?'ex':'nw'}">${ex?'Modèle existant : la fiche sera mise à jour':'Nouveau modèle : il sera ajouté'}</span>`:''}
+  <div class="ctrl"><div><label for="ufam">Catégorie</label>${sel('ufam',Object.entries(FAM),T.fam)}</div>
+  <div><label for="ucolsel">Collection</label><select id="ucolsel">${[['','— choisis —']].concat(colsOf(T.fam).map(c=>[c,c])).concat([['__new','＋ Nouvelle collection']]).map(([k,x])=>`<option value="${esc(k)}" ${(T.colNew?k==='__new':T.col===k)?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+  ${T.colNew?`<div><label for="ucol">Nom de la nouvelle collection</label><input id="ucol" data-uk="col" type="text" value="${esc(T.col)}" placeholder="ex. Mariage"></div>`:''}
+  <div><label for="usku">SKU${T.skuAuto&&T.sku?' · suggéré':''}</label><input id="usku" data-uk="sku" type="text" value="${esc(T.sku)}" placeholder="${colsOf(T.fam).length&&!T.col?'choisis la collection':''}"></div>
+  <div><label for="uname">Nom du modèle</label><input id="uname" data-uk="name" type="text" value="${esc(T.name)}">${T.nameRead&&nice(T.nameRead)!==T.name?`<button type="button" class="hint" data-usename>Lu sur la page : « ${esc(nice(T.nameRead))} » · utiliser</button>`:''}</div>
+  ${inp('ueau',T.fam==='coulee'?'Poids en eau du pot jesmonite (g)':'Poids en eau (g)',T.eau,'number')}
+  ${T.fam==='coulee'?inp('ufill','Poids en eau de la bougie (g)',T.fill,'number'):''}
+  ${['moulee','coulee'].includes(T.fam)?inp('umeche',T.fam==='coulee'?'Mèche TCR (ex. 24/12)':'Mèche coton (ex. 3)',T.meche):''}
+  ${['moulee','fondant'].includes(T.fam)?`<div><label for="uwax">Cire</label>${sel('uwax',[['','—']].concat(Object.entries(WAX).filter(([k])=>k!=='sojacoco')),T.wax)}</div>`:''}
+  ${T.fam==='fondant'?inp('ulot','Vendu par (pièces)',T.lot,'number'):''}
+  <div class="wide"><label for="unote">Note</label><textarea id="unote" data-uk="note">${esc(T.note)}</textarea></div>
+  <div class="wide"><label class="phup" id="uphotoz" style="margin:0">${T.photoName?'Photo : '+esc(T.photoName):'Ajouter une photo du produit · ou glisse-la ici'}<input type="file" id="uphoto" accept="image/*"></label></div></div>
+  <p style="margin:16px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="usave" ${!DB||!T.sku||U.busy?'disabled':''}>${ex?'Mettre à jour la fiche':'Ajouter le modèle'}</button>${ex?`<button class="btn alt" data-go="sku-${esc(ex.sku.toLowerCase())}">Voir la fiche actuelle</button>`:''}</p></div>`;
+  $('main').innerHTML=h;
+}
+function updFill(T){const ex=P.find(p=>p.sku===norm(T.sku));if(!ex)return T;for(const k of['name','fam','col','eau','fill','meche','wax','lot','note'])if(T[k]===''||T[k]==null)T[k]=ex[k]??'';return T;}
+async function pdfToImage(file){
+  const pdfjs=await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.min.mjs';
+  const doc=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise,page=await doc.getPage(1),vp=page.getViewport({scale:1.6});
+  const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  return await new Promise(res=>c.toBlob(res,'image/jpeg',.88));
+}
+async function updFile(file){
+  if(!file)return;U.msg='';U.busy=false;
+  try{
+    let b=file;
+    U.pdf=null;if(file.type==='application/pdf'||/\.pdf$/i.test(file.name)){U.msg='Ouverture du PDF…';updPage();U.pdf=file;b=await pdfToImage(file);}
+    else b=await shrink(file,1800);
+    U.file=b;if(U.url)URL.revokeObjectURL(U.url);U.url=URL.createObjectURL(b);U.msg='';
+  }catch(e){U.msg='Impossible d’ouvrir ce PDF ici : exporte la page en JPG ou PNG depuis Canva, puis glisse-la.';}
+  updPage();if(U.file&&SAMPLE)updRead();
+}
+async function updRead(){
+  if(!SAMPLE||!U.file)return;U.busy=true;U.msg='';updPage();
+  const pre={};P.forEach(p=>{const k=p.sku.replace(/\d.*$/,'');pre[k]=pre[k]||p.fam;});
+  const prompt=`Tu lis une page du catalogue de fabrication de « La Maison de Gabriel » (bougies moulées, fondants, bougies coulées en pot jesmonite, supports, déco et brûleurs en jesmonite, bouquets). Repère chaque modèle de la page (chaque SKU) et ses informations de fabrication.
+Préfixes de SKU connus et leur catégorie : ${Object.entries(pre).map(([k,v])=>k+'='+v).join(', ')}.
+Réponds UNIQUEMENT avec ce JSON : {"produits":[{"sku":"A01","nom":"nom du modèle","famille":"moulee|fondant|coulee|support|deco|bruleur|bouquet","collection":"nom de la collection ou null","eau":nombre ou null,"eau_bougie":nombre ou null,"meche":"texte ou null","cire":"mix|abeille|5050|null","lot":nombre ou null,"notes":"autres infos utiles ou null"}]}
+"eau" = poids en eau du moule en grammes (pour une bougie coulée : poids en eau du pot jesmonite). "eau_bougie" = poids en eau de la bougie, seulement pour les bougies coulées. "meche" = taille de mèche (ex. "3" ou "TCR 24/12"). "cire" = "abeille" si 100 % cire d'abeille, "mix" si soja + abeille, sinon null. N'invente rien : mets null si l'info n'est pas sur la page.`;
+  try{
+    const r=await localRead(pre);
+    const L=(r&&r.produits)||[];
+    if(!L.length)U.msg='Aucun SKU trouvé sur la page : remplis l’onglet à la main.';
+    else{
+      const fillT=(T,x)=>{
+        if(FAM[x.famille]&&!T.col&&!T.colNew)T.fam=x.famille;
+        if(!T.col&&x.collection){const m=colMatch(T.fam,x.collection);if(m){T.col=m;T.colNew=false;}else{T.col=nice(x.collection);T.colNew=true;}}
+        if(x.sku&&(!T.sku||T.skuAuto)){T.sku=norm(x.sku);T.skuAuto=false;}else autoSku(T);
+        for(const [k,v] of [['eau',x.eau],['fill',x.eau_bougie],['meche',x.meche],['lot',x.lot],['note',x.notes]])if(v!=null&&v!=='')T[k]=v;
+        if(WAX[x.cire])T.wax=x.cire;
+        T.nameRead=x.nom||'';return T;};
+      const cur0=U.tabs[U.t];
+      U.tabs=L.map((x,i)=>fillT(i===0&&cur0?cur0:blank(),x));U.t=0;
+      U.msg=`${L.length>1?L.length+' modèles trouvés':'Infos de la page ajoutées'} : poids, cire et mèche sont remplis. Choisis le nom du modèle puis enregistre.`;}
+  }catch(e){U.msg=e&&e.code==='rate_limited'?'Trop de demandes : réessaie dans une minute.':e&&e.code==='not_granted'?'La lecture automatique n’est pas autorisée : remplis l’onglet à la main.':'La lecture a échoué : remplis l’onglet à la main.';}
+  U.busy=false;updPage();
+}
+async function updSave(){
+  const T=U.tabs[U.t];if(!T||!T.sku||!DB)return;const sku=norm(T.sku);U.busy=true;U.msg='Enregistrement…';updPage();
+  try{
+    T.name=nice(T.name);T.col=colMatch(T.fam,T.col)||nice(T.col);
+    const d={name:T.name,fam:T.fam,col:T.col,eau:T.eau===''?null:+T.eau,fill:T.fill===''?null:+T.fill,meche:T.meche,wax:T.wax||null,lot:T.lot===''?null:+T.lot,note:T.note};
+    if(T.photo&&ASSETS)d.ph=await uploadPhoto(T.photo);
+    await saveOv(sku,d);T.photo=null;T.photoName='';U.msg=`${sku} enregistré.`;
+  }catch(e){U.msg=e&&e.code==='quota_exceeded'?'Stockage plein : supprime d’anciennes photos.':'L’enregistrement a échoué, réessaie.';}
+  U.busy=false;updPage();
+}
+function route(){
+  if(!keepOpen)document.body.classList.remove('open');keepOpen=false;
+  const h=decodeURIComponent(location.hash.slice(1));let m;
+  if(popping)popping=false;else if(STK[STK.length-1]!==h)STK.push(h);if(STK.length>60)STK.shift();
+  cur=null;
+  if((m=h.match(/^sku-([a-z0-9]+)$/i))){const p=P.find(x=>x.sku.toLowerCase()===m[1].toLowerCase());if(p){act=actOf(p);view='fiche';side();show(p);return;}}
+  if((m=h.match(/^act-(\w+)(?:~(.+))?$/))&&ACT[m[1]]){act=m[1];sub=m[2]||'';view='act';lastList=h;side();actList();window.scrollTo(0,0);return;}
+  if((m=h.match(/^ref-(\w+)$/))&&REF[m[1]]){if(m[1]==='coljes')m[1]='calc';view='ref-'+m[1];side();refPage(m[1]);window.scrollTo(0,0);return;}
+  if(h==='cat'){view='cat';lastList=h;side();catPage();window.scrollTo(0,0);return;}
+  if((m=h.match(/^fournisseurs(?:~(\w+))?$/))){view='sup';supK=m[1]||'';side();supPage();return;}
+  if(h==='prix'){view='prix';side();prixPage();window.scrollTo(0,0);return;}
+  if(h==='update'){view='upd';side();updPage();window.scrollTo(0,0);return;}
+  if(h==='photos'){view='pho';side();phoPage();window.scrollTo(0,0);return;}
+  if((m=h.match(/^recherche-([bd])$/))){scope=m[1];view='search';lastList=h;side();searchList();return;}
+  view='home';side();home();
+}
+let keepOpen=false,lastList='',supK='',STK=[],popping=false;
+document.addEventListener('click',e=>{
+  const gb=e.target.closest('[data-go]');if(gb){go(gb.dataset.go);return;}
+  const it=e.target.closest('.card');if(it&&it.dataset.i){go('sku-'+P[+it.dataset.i].sku.toLowerCase());return;}
+  const gh=e.target.closest('[data-g]');if(gh){const k=gh.dataset.g;openG.has(k)?openG.delete(k):openG.add(k);buildNav();return;}
+  const sb=e.target.closest('[data-sub]');if(sb){go('act-'+act+(sb.dataset.sub?'~'+sb.dataset.sub:''));return;}
+  if(e.target.closest('[data-back]')){STK.pop();const prev=STK.pop()||'accueil';go(prev);return;}
+  const rc=e.target.closest('[data-rc]');if(rc){refSt.col=refSt.col===+rc.dataset.rc?-1:+rc.dataset.rc;refPage('colcire');return;}
+  const rp=e.target.closest('[data-rp]');if(rp){refSt.parf=refSt.parf===rp.dataset.rp?'':rp.dataset.rp;refPage('parfums');return;}
+  const ut=e.target.closest('[data-ut]');if(ut){if(ut.dataset.ut==='new'){U.tabs.push(blank());U.t=U.tabs.length-1;}else U.t=+ut.dataset.ut;U.msg='';updPage();return;}
+  if(e.target.closest('#uread')){updRead();return;}
+  if(e.target.closest('[data-usename]')){const T=U.tabs[U.t];T.name=nice(T.nameRead);updPage();return;}
+  if(e.target.closest('#usave')){updSave();return;}
+  if(e.target.closest('#menu')){document.body.classList.add('open');return;}
+  if(e.target.closest('#shade')){document.body.classList.remove('open');}
+});
+const refocus=id=>{const el=$(id);if(!el)return;el.focus({preventScroll:true});if(el.type==='number'||el.type==='text'){const v=el.value;el.value='';el.value=v;}};
+document.addEventListener('input',e=>{
+  const t=e.target,id=t.id;
+  if(t.classList.contains('sq')){const k=t.dataset.s;SQ[k]=t.value;if(view==='search'&&scope===k)searchList();else{keepOpen=true;go('recherche-'+k);}return;}
+  if(id==='phsku'){PH.sku=t.value;PH.msg='';phoPage();refocus(id);return;}
+  if(t.dataset.jk&&t.tagName==='INPUT'){jesSet(t.dataset.jk,t.value);JRE&&JRE();refocus(id);return;}
+  if(t.dataset.uk&&t.tagName!=='SELECT'){const T=U.tabs[U.t];T[t.dataset.uk]=t.value;if(t.dataset.uk==='col'){const y=T.skuAuto;autoSku(T);if(y){const s=$('usku');if(s)s.value=T.sku;}return;}if(t.dataset.uk==='sku'){T.skuAuto=false;const was=t.value;updFill(T);updPage();refocus(id);}return;}
+  if(['eau','qty'].includes(id)){st[id]=id==='qty'?Math.max(1,parseInt(t.value)||1):t.value;render();refocus(id);}
+});
+document.addEventListener('change',e=>{
+  const t=e.target,id=t.id;
+  if(t.dataset.jk&&t.tagName==='SELECT'){jesSet(t.dataset.jk,t.value);JRE&&JRE();refocus(id);return;}
+  if(id==='ucolsel'){const T=U.tabs[U.t];if(t.value==='__new'){T.colNew=true;T.col='';}else{T.colNew=false;T.col=t.value;}autoSku(T);updPage();refocus(T.colNew?'ucol':id);return;}
+  if(t.dataset.uk&&t.tagName==='SELECT'){const T=U.tabs[U.t];T[t.dataset.uk]=t.value;if(t.dataset.uk==='fam'){if(T.col&&!colsOf(T.fam).includes(T.col)&&!T.colNew)T.col='';autoSku(T);}updPage();refocus(id);return;}
+  if(id==='uname'){const T=U.tabs[U.t];T.name=nice(t.value);t.value=T.name;return;}
+  if(id==='ucol'){const T=U.tabs[U.t];const m=colMatch(T.fam,t.value);T.col=m||nice(t.value);if(m)T.colNew=false;autoSku(T);updPage();return;}
+  if(['pk','fk','lk','sk'].some(x=>x in t.dataset)){
+    const v=String(t.value).trim();
+    if('pk' in t.dataset){const n=parseFloat(v.replace(',','.'));if(n>0)PRX[t.dataset.pk]=n;else delete PRX[t.dataset.pk];}
+    if('fk' in t.dataset){if(v)FMT[t.dataset.fk]=v;else delete FMT[t.dataset.fk];}
+    if('lk' in t.dataset){if(v&&!/^https:\/\//.test(v)){const m=$('pmsg');if(m)m.textContent='Le lien doit commencer par https://';return;}LNK[t.dataset.lk]=v;}
+    if('sk' in t.dataset){if(v)SUPO[t.dataset.sk]=v;else delete SUPO[t.dataset.sk];}
+    applyPrix();savePrix().then(ok=>{const m=$('pmsg');if(m)m.textContent=ok?'Enregistré : '+t.dataset.pn+'.':'L’enregistrement a échoué, réessaie.';if(ok&&'lk' in t.dataset&&view==='prix'){const y=window.scrollY;prixPage();window.scrollTo(0,y);}});return;}
+  if(id==='ufile'){updFile(t.files[0]);return;}
+  if(id==='phf'){phoUp(t.files[0]);return;}
+  if(t.dataset.tile){tileUpload(t.dataset.tile,t.files[0]);return;}
+  if(id==='uphoto'){const f=t.files[0];if(f){const T=U.tabs[U.t];T.photo=f;T.photoName=f.name;updPage();}return;}
+  if(['wax','parf','col','duo','bc1','bc2'].includes(id)){st[id]=['parf','col','duo','bc1','bc2'].includes(id)?+t.value:t.value;render();refocus(id);}
+});
+document.addEventListener('dragover',e=>{const d=e.target.closest&&e.target.closest('#drop');if(d){e.preventDefault();d.classList.add('on');}});
+document.addEventListener('dragleave',e=>{const d=e.target.closest&&e.target.closest('#drop');if(d)d.classList.remove('on');});
+document.addEventListener('drop',e=>{const d=e.target.closest&&e.target.closest('#drop');if(d){e.preventDefault();updFile(e.dataTransfer.files[0]);return;}
+  const f=e.dataTransfer&&e.dataTransfer.files[0];
+  const tl=e.target.closest&&e.target.closest('.tile');if(tl){const i=tl.matches('[data-tile]')?tl:tl.querySelector('[data-tile]');if(i){e.preventDefault();tl.classList.remove('dz');if(f&&/^image\//.test(f.type))tileUpload(i.dataset.tile,f);}return;}
+  const pz=e.target.closest&&e.target.closest('#phz');if(pz){e.preventDefault();pz.classList.remove('dz');phoUp(f);return;}
+  const ph=e.target.closest&&e.target.closest('#uphotoz');if(ph){e.preventDefault();ph.classList.remove('dz');if(f&&/^image\//.test(f.type)){const T=U.tabs[U.t];T.photo=f;T.photoName=f.name;updPage();}}});
+document.addEventListener('dragover',e=>{const z=e.target.closest&&(e.target.closest('.tile')||e.target.closest('#uphotoz')||e.target.closest('#phz'));if(z&&(z.id==='uphotoz'||z.id==='phz'||z.matches('[data-tile]'))){e.preventDefault();z.classList.add('dz');}});
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&(e.target.closest('.tile')||e.target.closest('#uphotoz')||e.target.closest('#phz'));if(z&&!z.contains(e.relatedTarget))z.classList.remove('dz');});
+document.addEventListener('submit',e=>{const f=e.target.closest('.sf');if(!f)return;e.preventDefault();const k=f.dataset.s,inp=f.querySelector('input');inp.blur();const n=norm(SQ[k]);const L=P.filter(p=>SC[k].f.includes(p.fam));const ex=L.find(p=>p.sku===n||p.oldsku===n);const r=matches(L,SQ[k]);const t=ex||(r.length===1?r[0]:null);if(t)go('sku-'+t.sku.toLowerCase());else go('recherche-'+k);});
+async function savePrix(){if(!DB)return false;try{await DB.doc('reglages/prix').set({prx:Object.assign({},PRX),fmt:Object.assign({},FMT),lnk:Object.assign({},LNK),sup:Object.assign({},SUPO)});return true;}catch(e){return false;}}
+async function tileUpload(k,f){if(!f||!ASSETS||!DB)return;try{const url=await uploadPhoto(f);TPH[k]=url;await DB.doc('reglages/photos').set(Object.assign({},TPH));}catch(e){}if(view==='home')home();if(view==='cat')catPage();if(view==='pho'){PH.msg='Photo de la catégorie mise à jour.';phoPage();}}
+window.addEventListener('hashchange',route);
+/* La Maison de Gabriel · version GitHub Pages
+   Stockage : Supabase (table atelier_docs + dossier photos atelier-photos), accès réservé après connexion.
+   Lecture des pages de catalogue : dans le navigateur, sans IA (texte du PDF, ou reconnaissance de texte pour les images). */
+let sb=null;
+const SB_DB={
+  doc:p=>({
+    get:async()=>{const {data,error}=await sb.from('atelier_docs').select('data').eq('path',p).maybeSingle();if(error)throw error;return {exists:!!data,data:()=>data?data.data:undefined};},
+    set:async d=>{const {error}=await sb.from('atelier_docs').upsert({path:p,data:d,updated_at:new Date().toISOString()});if(error)throw error;}
+  }),
+  collection:c=>({
+    get:async()=>{const {data,error}=await sb.from('atelier_docs').select('path,data').like('path',c+'/%');if(error)throw error;return {docs:(data||[]).map(r=>({id:r.path.slice(c.length+1),data:()=>r.data}))};}
+  })
+};
+const SB_ASSETS={
+  upload:async blob=>{const name=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))+'.jpg';
+    const {error}=await sb.storage.from('atelier-photos').upload(name,blob,{contentType:blob.type||'image/jpeg',upsert:false});if(error)throw error;
+    return {url:sb.storage.from('atelier-photos').getPublicUrl(name).data.publicUrl};}
+};
+const LOCAL_READ={local:true};
+
+/* ---------- Démarrage, connexion ---------- */
+function shell(html){document.getElementById('nav').innerHTML='';document.getElementById('main').innerHTML=html;}
+async function startApp(){
+  if(!window.SUPA_URL||!window.SUPA_KEY||/COLLE-ICI/.test(window.SUPA_URL+window.SUPA_KEY)||!window.supabase){shell('<div class="hello"><h1>Configuration à finir</h1><p>Il manque l’adresse Supabase dans config.js.</p></div>');return;}
+  sb=window.supabase.createClient(window.SUPA_URL,window.SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session)return loginScreen();
+  loadAll();
+}
+function loginScreen(msg){
+  shell(`<div class="hello"><span class="ey">La Maison de Gabriel</span><h1>Bonjour !</h1><p>Connecte-toi une fois sur cet appareil, l’appli s’en souviendra.</p></div>
+  <form class="sec" id="login" style="max-width:460px"><div class="ctrl" style="grid-template-columns:1fr">
+  <div><label for="lmail">E-mail</label><input id="lmail" type="email" autocomplete="username" required></div>
+  <div><label for="lpass">Mot de passe</label><input id="lpass" type="password" autocomplete="current-password" required></div></div>
+  <p style="margin:16px 0 0"><button class="btn" type="submit">Se connecter</button></p>${msg?`<p class="msg">${esc(msg)}</p>`:''}</form>`);
+  document.getElementById('login').onsubmit=async e=>{e.preventDefault();
+    const {error}=await sb.auth.signInWithPassword({email:document.getElementById('lmail').value.trim(),password:document.getElementById('lpass').value});
+    if(error)loginScreen('Connexion refusée : vérifie l’e-mail et le mot de passe.');else loadAll();};
+}
+async function loadAll(){
+  shell('<p class="empty">Chargement des fiches…</p>');
+  let base=null;
+  try{const d=await SB_DB.doc('base/produits').get();if(d.exists)base=d.data();}catch(e){shell('<p class="empty">Impossible de joindre Supabase. Vérifie ta connexion internet puis recharge la page.</p>');return;}
+  if(!base||!Array.isArray(base.items))return importScreen();
+  P=base.items;P.forEach(p=>{p.name=nice(p.name);});buildNav();route();boot();
+}
+function importScreen(msg){
+  shell(`<div class="hello"><span class="ey">Première ouverture</span><h1>Importer tes fiches</h1><p>Glisse ici le fichier <b>donnees-atelier.json</b>. Il ne faut le faire qu’une seule fois.</p></div>
+  <label class="drop" id="jdrop"><b>Glisse ici donnees-atelier.json</b><span>ou clique pour choisir</span><input type="file" id="jfile" accept=".json,application/json"></label>${msg?`<p class="msg" style="text-align:center">${esc(msg)}</p>`:''}`);
+  const go=async f=>{if(!f)return;try{const d=JSON.parse(await f.text());const items=Array.isArray(d)?d:d.items;if(!Array.isArray(items)||!items.length||!items[0].sku)throw 0;
+      await SB_DB.doc('base/produits').set({items});loadAll();}catch(e){importScreen('Ce fichier ne convient pas : prends bien donnees-atelier.json.');}};
+  document.getElementById('jfile').onchange=e=>go(e.target.files[0]);
+  const z=document.getElementById('jdrop');z.ondragover=e=>{e.preventDefault();z.classList.add('on');};z.ondragleave=()=>z.classList.remove('on');z.ondrop=e=>{e.preventDefault();go(e.dataTransfer.files[0]);};
+}
+
+/* ---------- Lecture d’une page de catalogue, sans IA ---------- */
+async function pageLines(){
+  if(U.pdf){
+    const pdfjs=await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.min.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.min.mjs';
+    const doc=await pdfjs.getDocument({data:await U.pdf.arrayBuffer()}).promise,out=[];
+    for(let n=1;n<=doc.numPages;n++){const pg=await doc.getPage(n),tc=await pg.getTextContent(),rows=[];
+      tc.items.forEach(it=>{if(!it.str||!it.str.trim())return;const y=it.transform[5],x=it.transform[4];let r=rows.find(r=>Math.abs(r.y-y)<4);if(!r){r={y,it:[]};rows.push(r);}r.it.push({x,s:it.str});});
+      rows.sort((a,b)=>b.y-a.y).forEach(r=>out.push(r.it.sort((a,b)=>a.x-b.x).map(i=>i.s).join(' ').replace(/\s+/g,' ').trim()));}
+    if(out.join('').replace(/\s/g,'').length>20)return out;
+  }
+  if(!window.Tesseract)await new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=ok;s.onerror=ko;document.head.appendChild(s);});
+  const r=await Tesseract.recognize(U.file,'fra');return r.data.text.split('\n').map(s=>s.trim()).filter(Boolean);
+}
+const numOf=s=>parseFloat(String(s).replace(',','.'));
+function parseBlock(sku,lines,fam){
+  const txt=lines.join('\n'),low=txt.toLowerCase(),x={sku,famille:fam||null,nom:null,collection:null,eau:null,eau_bougie:null,meche:null,cire:null,lot:null,notes:null};
+  const first=lines[0].replace(new RegExp('^.*?'+sku.replace(/(\D+)0?(\d+)/,'$1\\s*-?\\s*0?$2')+'\\s*[:·\\-–]?\\s*','i'),'').trim();
+  const cand=[first].concat(lines.slice(1)).find(l=>l&&/[a-zà-ÿ]{3}/i.test(l)&&!/\d+\s*g\b|m[èe]che|cire|eau|tcr|soja|abeille|parfum/i.test(l));if(cand)x.nom=cand.replace(/[«»"]/g,'').trim();
+  const W=[...txt.matchAll(/(\d+(?:[.,]\d+)?)\s*g\b/gi)];
+  const we=txt.match(/(?:poids\s*)?(?:en\s*)?eau[^\d\n]{0,25}(\d+(?:[.,]\d+)?)\s*g/i);
+  if(fam==='coulee'){const wb=txt.match(/bougie[^\d\n]{0,25}(\d+(?:[.,]\d+)?)\s*g/i),wp=txt.match(/(?:pot|moule|jesmonite)[^\d\n]{0,25}(\d+(?:[.,]\d+)?)\s*g/i);
+    if(wp)x.eau=numOf(wp[1]);if(wb)x.eau_bougie=numOf(wb[1]);if(x.eau==null&&W[0])x.eau=numOf(W[0][1]);if(x.eau_bougie==null&&W[1])x.eau_bougie=numOf(W[1][1]);}
+  else{if(we)x.eau=numOf(we[1]);else if(W[0])x.eau=numOf(W[0][1]);}
+  const tcr=txt.match(/tcr\s*(\d+\s*\/\s*\d+)/i),mc=txt.match(/m[èe]che[^\n\d]{0,20}(?:n°|no|taille)?\s*(\d+(?:\s*\/\s*\d+)?)/i);
+  if(tcr)x.meche='TCR '+tcr[1].replace(/\s/g,'');else if(mc)x.meche=mc[1].replace(/\s/g,'');
+  if(/50\s*%?\s*\/?\s*50|soja\s*\+\s*abeille\s*50/.test(low))x.cire='5050';else if(/100\s*%\s*(?:cire\s*d.)?abeille|cire\s*d.abeille(?!.*soja)/.test(low)&&!/soja/.test(low))x.cire='abeille';else if(/soja/.test(low))x.cire='mix';
+  const lt=txt.match(/(\d+)\s*(?:pi[eè]ces|pcs|fondants)\b/i);if(lt&&fam==='fondant')x.lot=+lt[1];
+  return x;
+}
+async function localRead(pre){
+  const lines=await pageLines(),pres=Object.keys(pre).sort((a,b)=>b.length-a.length);
+  const re=new RegExp('\\b('+pres.join('|')+')\\s*-?\\s*(\\d{1,3})\\b','i'),blocks=[];
+  lines.forEach(l=>{const m=l.match(re);if(m){const sku=(m[1].toUpperCase()+String(+m[2]).padStart(2,'0'));if(!blocks.find(b=>b.sku===sku)){blocks.push({sku,fam:pre[m[1].toUpperCase()],lines:[l]});return;}}if(blocks.length)blocks[blocks.length-1].lines.push(l);});
+  return {produits:blocks.map(b=>parseBlock(b.sku,b.lines,b.fam))};
+}
+
+startApp();
+}
+</script>
+</body>
+</html>
