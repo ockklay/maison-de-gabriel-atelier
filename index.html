@@ -529,14 +529,14 @@ function buildNav(){
   +grp('mat','Matériaux bougies',['cire','colcire','meches','parfums'].map(k=>b('ref-'+k,esc(REF[k]))).join(''))
   +grp('four','Fournisseurs',FCATS.map(([t,L])=>`<span class="st">${esc(t)}</span>`+L.map(([k,n])=>b('fournisseurs~'+k,esc(n),'ss')).join('')).join('')+`<span class="st">Update</span>`+b('prix','Mise à jour prix €','ss'))
   +`<div class="sep"></div>`
-  +`<button class="gh" data-go="cat"><span>Catalogue</span><em>›</em></button><button class="gh" data-go="ref-calc"><span>Calculette Jesmonite</span><em>›</em></button><button class="gh" data-go="ref-ccire"><span>Calculette Cire</span><em>›</em></button>`
+  +`<button class="gh" data-go="cat"><span>Catalogue</span><em>›</em></button>`+grp('calc','Calculettes',b('ref-calc','Calculette Jesmonite')+b('ref-ccire','Calculette Cire'))
   +`<button class="upd" data-go="update">＋ SKU update</button><button class="upd" data-go="photos">＋ Photo update</button>`;
   side();
 }
 let lastNeed='';
 function side(){
   const H=here();
-  const need=view==='search'?(scope==='b'?'bougie':'deco'):H.startsWith('sku-bq')?'bouquet':(H.startsWith('ref-')&&H!=='ref-calc'&&H!=='ref-ccire')?'mat':(view==='sup'||view==='prix')?'four':'';
+  const need=view==='search'?(scope==='b'?'bougie':'deco'):H.startsWith('sku-bq')?'bouquet':(H.startsWith('ref-')&&H!=='ref-calc'&&H!=='ref-ccire')?'mat':(view==='sup'||view==='prix')?'four':(H==='ref-calc'||H==='ref-ccire')?'calc':'';
   if(need!==lastNeed){lastNeed=need;if(need&&!openG.has(need)){openG.add(need);buildNav();return;}}
   document.querySelectorAll('#nav [data-go]').forEach(x=>x.setAttribute('aria-current',x.dataset.go===H));
 }
@@ -729,21 +729,19 @@ function refPage(k){
   }
   if(k==='ccire'){
     const S=refSt.cc=refSt.cc||{eau:'',qty:1,wax:'mix',parf:-1,col:-1};
-    const eau=parseFloat(S.eau),q=Math.max(1,parseInt(S.qty)||1),parf=S.parf>=0?PM[S.parf]:null,col=S.col>=0?COL[S.col]:null;
+    const PL=S.wax==='sojacoco'?PC:PM,eau=parseFloat(S.eau),q=Math.max(1,parseInt(S.qty)||1),parf=S.parf>=0?PL[S.parf]:null,col=S.col>=0?COL[S.col]:null;
     let r='';
-    if(eau>0){const R=recipe({fam:'moulee'},eau,S.wax,parf,col,q),cost=R.rows.reduce((a,x)=>a+x[2]*x[3],0);
+    if(eau>0){const R=recipe({fam:S.wax==='sojacoco'?'coulee':'moulee'},eau,S.wax,parf,col,q),cost=R.rows.reduce((a,x)=>a+x[2]*x[3],0);
       r=`<div class="result"><div><small>Cire à peser</small><span class="big">${g(R.cire)}</span></div><div><small>Coût estimé</small><span class="mid">${eur(cost)}</span></div></div>
       <div class="scroll"><table><thead><tr><th>Ingrédient</th><th class="n">%</th><th class="n">Grammes</th></tr></thead><tbody>${R.rows.map(x=>`<tr><td>${esc(x[0])}</td><td class="n">${typeof x[1]==='number'?esc(x[1].toLocaleString('fr-FR'))+' %':esc(x[1])}</td><td class="n">${gr(x)}</td></tr>`).join('')}</tbody></table></div>`;}
     else r=`<div class="note">Saisis le poids en eau du moule pour obtenir la recette.</div>`;
-    const W3=[['mix','Cire soja','70 % soja · 10 % stabilisateur · 20 % abeille'],['abeille','Cire abeille','100 % cire d’abeille'],['5050','Cire soja + abeille','50 % soja · 50 % abeille']];
-    h+=`<div class="two"><div class="sec"><h3>Calculer</h3><div class="ctrl">
+    const W3=[['mix','Cire soja','70 % soja · 10 % stabilisateur · 20 % abeille'],['abeille','Cire abeille','100 % cire d’abeille'],['5050','Cire soja + abeille','50 % soja · 50 % abeille'],['sojacoco','Cire soja-coco (bougie coulée)','100 % soja-coco, sans stabilisateur']];
+    h+=`<div class="sec" style="max-width:760px"><h3>Calculer</h3><div class="ctrl">
       <div><label for="cceau">Poids en eau du moule (g)</label><input id="cceau" type="number" inputmode="decimal" min="0" value="${esc(S.eau)}" placeholder="à saisir"></div>
       <div><label for="ccqty">Quantité</label><input id="ccqty" type="number" inputmode="numeric" min="1" value="${q}"></div>
       <div><label for="ccwax">Cire</label><select id="ccwax">${W3.map(w=>`<option value="${w[0]}" ${S.wax===w[0]?'selected':''}>${esc(w[1])}</option>`).join('')}</select></div>
-      <div><label for="ccparf">Parfum</label><select id="ccparf"><option value="-1">Sans parfum</option>${PM.map((x,i)=>`<option value="${i}" ${S.parf==i?'selected':''}>${esc(x[0])} · ${x[1]} %</option>`).join('')}</select></div>
-      <div><label for="cccol">Couleur</label><select id="cccol"><option value="-1">Naturel</option>${COL.map((c,i)=>`<option value="${i}" ${S.col==i?'selected':''}>${esc(c[0])} · ${c[1]} %</option>`).join('')}</select></div></div>${r}</div>
-    <div class="sec"><h3>Les 3 cires</h3><table><thead><tr><th>Cire</th><th>Composition</th></tr></thead><tbody>${W3.map(w=>`<tr><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join('')}</tbody></table>
-    <p class="small" style="margin-top:14px">Cire à peser = poids en eau ÷ 1,11. Le parfum se retire de la part de soja (ou d’abeille pour la cire abeille, et des deux à parts égales en 50/50). Colorant : % du poids de cire.</p></div></div>`;
+      <div><label for="ccparf">Parfum</label><select id="ccparf"><option value="-1">Sans parfum</option>${PL.map((x,i)=>`<option value="${i}" ${S.parf==i?'selected':''}>${esc(x[0])} · ${x[1]} %</option>`).join('')}</select></div>
+      <div><label for="cccol">Couleur</label><select id="cccol"><option value="-1">Naturel</option>${COL.map((c,i)=>`<option value="${i}" ${S.col==i?'selected':''}>${esc(c[0])} · ${c[1]} %</option>`).join('')}</select></div></div>${r}</div>`;
   }
   if(k==='meches')h+=`<div class="two"><div class="sec"><h3>Mèches coton · bougies moulées</h3><p class="small" style="margin:0 0 8px">Mondo bougies, bobine de 5 m, environ 15 cm par mèche.</p><table><thead><tr><th>Taille</th><th>Diamètre</th><th class="n">5 m</th><th class="n">Par mèche</th></tr></thead><tbody>${WICK.map((w,i)=>{const [a,b]=w.split(' : ');const m=MW[i];return `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="n">${esc(eur(m[1]))}</td><td class="n">${esc(eur(m[1]/5*MLEN))}</td></tr>`;}).join('')}</tbody></table></div>
     <div class="sec"><h3>Mèches TCR · bougies coulées</h3><p class="small" style="margin:0 0 8px">Terre de bougies, paquet de 50. Choix selon le diamètre du pot.</p><table><thead><tr><th>Taille</th><th>Diamètre</th><th class="n">50 pièces</th><th class="n">Pièce</th></tr></thead><tbody>${TCR.map(t=>{const z=t[0].replace('TCR ','');return `<tr><td>${esc(t[0])}</td><td>Ø ${esc(t[1])}</td><td class="n">${esc(eur(TW[z]))}</td><td class="n">${esc(eur(TW[z]/50))}</td></tr>`;}).join('')}</tbody></table></div></div>`;
@@ -991,7 +989,7 @@ document.addEventListener('change',e=>{
     if('lk' in t.dataset){if(v&&!/^https:\/\//.test(v)){const m=$('pmsg');if(m)m.textContent='Le lien doit commencer par https://';return;}LNK[t.dataset.lk]=v;}
     if('sk' in t.dataset){if(v)SUPO[t.dataset.sk]=v;else delete SUPO[t.dataset.sk];}
     applyPrix();savePrix().then(ok=>{const m=$('pmsg');if(m)m.textContent=ok?'Enregistré : '+t.dataset.pn+'.':'L’enregistrement a échoué, réessaie.';if(ok&&'lk' in t.dataset&&view==='prix'){const y=window.scrollY;prixPage();window.scrollTo(0,y);}});return;}
-  if(['ccwax','ccparf','cccol'].includes(id)){refSt.cc[id.slice(2)]=id==='ccwax'?t.value:+t.value;refPage('ccire');refocus(id);return;}
+  if(['ccwax','ccparf','cccol'].includes(id)){if(id==='ccwax'&&(t.value==='sojacoco')!==(refSt.cc.wax==='sojacoco'))refSt.cc.parf=-1;refSt.cc[id.slice(2)]=id==='ccwax'?t.value:+t.value;refPage('ccire');refocus(id);return;}
   if(id==='ufile'){updFile(t.files[0]);return;}
   if(id==='phf'){phoUp(t.files[0]);return;}
   if(t.dataset.tile){tileUpload(t.dataset.tile,t.files[0]);return;}
