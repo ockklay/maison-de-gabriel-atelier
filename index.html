@@ -504,7 +504,7 @@ const SC={b:{n:'Bougie',f:['moulee','fondant','coulee']},d:{n:'Déco',f:['deco',
 const SQ={b:'',d:''};let scope='b';
 const TILES=[['moulee','moulee','Bougie moulée','A01'],['fondant','fondant','Fondants','F01'],['coulee~Classiques','coulee','Classiques','C18'],['coulee~Thématiques','coulee','Thématiques','C33'],['bouquet','bouquet','Bouquet','BQ01'],['deco','deco','Petite déco','D09'],['support','support','Support','S07'],['bruleur','bruleur','Brûleur','B01']];
 let TPH={};
-const REF={cire:'Cire',colcire:'Colorants cire',meches:'Mèches',parfums:'Parfums',coljes:'Colorant jesmonite',calc:'Calculator'};
+const REF={cire:'Cire',colcire:'Colorants cire',meches:'Mèches',parfums:'Parfums',coljes:'Colorant jesmonite',calc:'Calculator',ccire:'Calculette cire'};
 const openG=new Set();
 const actOf=p=>Object.keys(ACT).find(k=>ACT[k].f.includes(p.fam));
 let P=[],act='',sub='',cur=null,st={},view='home';
@@ -529,14 +529,14 @@ function buildNav(){
   +grp('mat','Matériaux bougies',['cire','colcire','meches','parfums'].map(k=>b('ref-'+k,esc(REF[k]))).join(''))
   +grp('four','Fournisseurs',FCATS.map(([t,L])=>`<span class="st">${esc(t)}</span>`+L.map(([k,n])=>b('fournisseurs~'+k,esc(n),'ss')).join('')).join('')+`<span class="st">Update</span>`+b('prix','Mise à jour prix €','ss'))
   +`<div class="sep"></div>`
-  +`<button class="gh" data-go="cat"><span>Catalogue</span><em>›</em></button><button class="gh" data-go="ref-calc"><span>Calculette</span><em>›</em></button>`
+  +`<button class="gh" data-go="cat"><span>Catalogue</span><em>›</em></button><button class="gh" data-go="ref-calc"><span>Calculette Jesmonite</span><em>›</em></button><button class="gh" data-go="ref-ccire"><span>Calculette Cire</span><em>›</em></button>`
   +`<button class="upd" data-go="update">＋ SKU update</button><button class="upd" data-go="photos">＋ Photo update</button>`;
   side();
 }
 let lastNeed='';
 function side(){
   const H=here();
-  const need=view==='search'?(scope==='b'?'bougie':'deco'):H.startsWith('sku-bq')?'bouquet':(H.startsWith('ref-')&&H!=='ref-calc')?'mat':(view==='sup'||view==='prix')?'four':'';
+  const need=view==='search'?(scope==='b'?'bougie':'deco'):H.startsWith('sku-bq')?'bouquet':(H.startsWith('ref-')&&H!=='ref-calc'&&H!=='ref-ccire')?'mat':(view==='sup'||view==='prix')?'four':'';
   if(need!==lastNeed){lastNeed=need;if(need&&!openG.has(need)){openG.add(need);buildNav();return;}}
   document.querySelectorAll('#nav [data-go]').forEach(x=>x.setAttribute('aria-current',x.dataset.go===H));
 }
@@ -713,7 +713,7 @@ function render(){
 }
 
 function refPage(k){
-  let h=backBtn()+(k==='calc'?`<div class="head"><div><span class="ey">Jesmonite</span><h1>Calculette</h1></div></div>`:`<div class="head"><div><span class="ey">Matériaux bougies</span><h1>${esc(REF[k])}</h1></div></div>`);
+  let h=backBtn()+(k==='calc'?`<div class="head"><div><span class="ey">Jesmonite</span><h1>Calculette</h1></div></div>`:k==='ccire'?`<div class="head"><div><span class="ey">Cire</span><h1>Calculette</h1></div></div>`:`<div class="head"><div><span class="ey">Matériaux bougies</span><h1>${esc(REF[k])}</h1></div></div>`);
   if(k==='cire'){
     const B=[['Bougie moulée · soja + abeille',[['Cire soja moulée',70,'#efe3cf'],['Stabilisateur',10,'#cdbfae'],['Cire d’abeille',20,'#6b4a3a']],'Avec parfum, la cire soja baisse du % de parfum (ex. parfum 8 % : soja 62 %). Fondants : booster parfum = 10 % du parfum.'],['100 % cire d’abeille',[['Cire d’abeille',100,'#6b4a3a']],'Avec parfum : abeille = 100 % − % de parfum.'],['50 % abeille / 50 % soja · T14 et T15 uniquement',[['Cire soja',50,'#efe3cf'],['Cire d’abeille',50,'#6b4a3a']],'Avec parfum : les deux cires se partagent (100 − parfum) %. En version chocolat, + 0,5 % de colorant.'],['Bougie coulée · 100 % soja-coco',[['Cire soja-coco',100,'#f3ebdc']],'Sans stabilisateur. Avec parfum : soja-coco = 100 % − % de parfum (ex. parfum 8 % : soja-coco 92 %). Mèches TCR.']];
     h+=`<div class="two2">${B.map(b=>`<div class="sec"><h3>${esc(b[0])}</h3><div class="blend">${b[1].map(x=>`<span style="width:${x[1]}%;background:${x[2]}"></span>`).join('')}</div><div class="legend">${b[1].map(x=>`<span><span class="sw" style="background:${x[2]}"></span>${esc(x[0])} ${x[1]} %</span>`).join('')}</div><p class="small">${esc(b[2])}</p></div>`).join('')}</div>
@@ -726,6 +726,24 @@ function refPage(k){
     if(!refSt.k){refSt.k=jesNew('');refSt.k.eau='';}JST=refSt.k;JRE=()=>refPage('calc');
     h+=`<div class="two"><div class="sec"><h3>Calculer</h3>${jesUI(refSt.k,['Uni','Marbré','Créatif'],{eau:1,compLabel:'Composite par pièce (g)'})}</div>
     <div class="sec"><h3>Toutes les recettes</h3><table><thead><tr><th>Couleur</th><th>Pour 15 g de composite</th></tr></thead><tbody>${JES.map(c=>`<tr><td><span class="sw" style="background:${c[1]}"></span>${esc(c[0])}</td><td>${c[4]==='max'?'max possible':c[2].length?esc(c[2].map(x=>x[1].toLocaleString('fr-FR')+' '+x[0]).join(' + ')):esc(c[3])}</td></tr>`).join('')}</tbody></table></div></div>`;
+  }
+  if(k==='ccire'){
+    const S=refSt.cc=refSt.cc||{eau:'',qty:1,wax:'mix',parf:-1,col:-1};
+    const eau=parseFloat(S.eau),q=Math.max(1,parseInt(S.qty)||1),parf=S.parf>=0?PM[S.parf]:null,col=S.col>=0?COL[S.col]:null;
+    let r='';
+    if(eau>0){const R=recipe({fam:'moulee'},eau,S.wax,parf,col,q),cost=R.rows.reduce((a,x)=>a+x[2]*x[3],0);
+      r=`<div class="result"><div><small>Cire à peser</small><span class="big">${g(R.cire)}</span></div><div><small>Coût estimé</small><span class="mid">${eur(cost)}</span></div></div>
+      <div class="scroll"><table><thead><tr><th>Ingrédient</th><th class="n">%</th><th class="n">Grammes</th></tr></thead><tbody>${R.rows.map(x=>`<tr><td>${esc(x[0])}</td><td class="n">${typeof x[1]==='number'?esc(x[1].toLocaleString('fr-FR'))+' %':esc(x[1])}</td><td class="n">${gr(x)}</td></tr>`).join('')}</tbody></table></div>`;}
+    else r=`<div class="note">Saisis le poids en eau du moule pour obtenir la recette.</div>`;
+    const W3=[['mix','Cire soja','70 % soja · 10 % stabilisateur · 20 % abeille'],['abeille','Cire abeille','100 % cire d’abeille'],['5050','Cire soja + abeille','50 % soja · 50 % abeille']];
+    h+=`<div class="two"><div class="sec"><h3>Calculer</h3><div class="ctrl">
+      <div><label for="cceau">Poids en eau du moule (g)</label><input id="cceau" type="number" inputmode="decimal" min="0" value="${esc(S.eau)}" placeholder="à saisir"></div>
+      <div><label for="ccqty">Quantité</label><input id="ccqty" type="number" inputmode="numeric" min="1" value="${q}"></div>
+      <div><label for="ccwax">Cire</label><select id="ccwax">${W3.map(w=>`<option value="${w[0]}" ${S.wax===w[0]?'selected':''}>${esc(w[1])}</option>`).join('')}</select></div>
+      <div><label for="ccparf">Parfum</label><select id="ccparf"><option value="-1">Sans parfum</option>${PM.map((x,i)=>`<option value="${i}" ${S.parf==i?'selected':''}>${esc(x[0])} · ${x[1]} %</option>`).join('')}</select></div>
+      <div><label for="cccol">Couleur</label><select id="cccol"><option value="-1">Naturel</option>${COL.map((c,i)=>`<option value="${i}" ${S.col==i?'selected':''}>${esc(c[0])} · ${c[1]} %</option>`).join('')}</select></div></div>${r}</div>
+    <div class="sec"><h3>Les 3 cires</h3><table><thead><tr><th>Cire</th><th>Composition</th></tr></thead><tbody>${W3.map(w=>`<tr><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join('')}</tbody></table>
+    <p class="small" style="margin-top:14px">Cire à peser = poids en eau ÷ 1,11. Le parfum se retire de la part de soja (ou d’abeille pour la cire abeille, et des deux à parts égales en 50/50). Colorant : % du poids de cire.</p></div></div>`;
   }
   if(k==='meches')h+=`<div class="two"><div class="sec"><h3>Mèches coton · bougies moulées</h3><p class="small" style="margin:0 0 8px">Mondo bougies, bobine de 5 m, environ 15 cm par mèche.</p><table><thead><tr><th>Taille</th><th>Diamètre</th><th class="n">5 m</th><th class="n">Par mèche</th></tr></thead><tbody>${WICK.map((w,i)=>{const [a,b]=w.split(' : ');const m=MW[i];return `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="n">${esc(eur(m[1]))}</td><td class="n">${esc(eur(m[1]/5*MLEN))}</td></tr>`;}).join('')}</tbody></table></div>
     <div class="sec"><h3>Mèches TCR · bougies coulées</h3><p class="small" style="margin:0 0 8px">Terre de bougies, paquet de 50. Choix selon le diamètre du pot.</p><table><thead><tr><th>Taille</th><th>Diamètre</th><th class="n">50 pièces</th><th class="n">Pièce</th></tr></thead><tbody>${TCR.map(t=>{const z=t[0].replace('TCR ','');return `<tr><td>${esc(t[0])}</td><td>Ø ${esc(t[1])}</td><td class="n">${esc(eur(TW[z]))}</td><td class="n">${esc(eur(TW[z]/50))}</td></tr>`;}).join('')}</tbody></table></div></div>`;
@@ -956,6 +974,7 @@ document.addEventListener('input',e=>{
   if(id==='phsku'){PH.sku=t.value;PH.msg='';phoPage();refocus(id);return;}
   if(t.dataset.jk&&t.tagName==='INPUT'){jesSet(t.dataset.jk,t.value);JRE&&JRE();refocus(id);return;}
   if(t.dataset.uk&&t.tagName!=='SELECT'){const T=U.tabs[U.t];T[t.dataset.uk]=t.value;if(t.dataset.uk==='col'){const y=T.skuAuto;autoSku(T);if(y){const s=$('usku');if(s)s.value=T.sku;}return;}if(t.dataset.uk==='sku'){T.skuAuto=false;const was=t.value;updFill(T);updPage();refocus(id);}return;}
+  if(id==='cceau'||id==='ccqty'){refSt.cc[id.slice(2)]=t.value;refPage('ccire');refocus(id);return;}
   if(['eau','qty'].includes(id)){st[id]=id==='qty'?Math.max(1,parseInt(t.value)||1):t.value;render();refocus(id);}
 });
 document.addEventListener('change',e=>{
@@ -972,6 +991,7 @@ document.addEventListener('change',e=>{
     if('lk' in t.dataset){if(v&&!/^https:\/\//.test(v)){const m=$('pmsg');if(m)m.textContent='Le lien doit commencer par https://';return;}LNK[t.dataset.lk]=v;}
     if('sk' in t.dataset){if(v)SUPO[t.dataset.sk]=v;else delete SUPO[t.dataset.sk];}
     applyPrix();savePrix().then(ok=>{const m=$('pmsg');if(m)m.textContent=ok?'Enregistré : '+t.dataset.pn+'.':'L’enregistrement a échoué, réessaie.';if(ok&&'lk' in t.dataset&&view==='prix'){const y=window.scrollY;prixPage();window.scrollTo(0,y);}});return;}
+  if(['ccwax','ccparf','cccol'].includes(id)){refSt.cc[id.slice(2)]=id==='ccwax'?t.value:+t.value;refPage('ccire');refocus(id);return;}
   if(id==='ufile'){updFile(t.files[0]);return;}
   if(id==='phf'){phoUp(t.files[0]);return;}
   if(t.dataset.tile){tileUpload(t.dataset.tile,t.files[0]);return;}
@@ -1033,7 +1053,7 @@ function loginScreen(msg){
 async function loadAll(){
   shell('<p class="empty">Chargement des fiches…</p>');
   let base=null;
-  try{const d=await SB_DB.doc('base/produits').get();if(d.exists)base=d.data();}catch(e){shell('<p class="empty">Impossible de joindre Supabase. Vérifie ta connexion internet puis recharge la page.</p>');return;}
+  try{const d=await SB_DB.doc('base/produits').get();if(d.exists)base=d.data();}catch(e){shell('<p class="empty">Impossible de joindre Supabase. Vérifie ta connexion internet puis recharge la page.</p><p class="small" style="text-align:center">Détail : '+esc((e&&(e.message||e.code))||String(e))+'</p>');return;}
   if(!base||!Array.isArray(base.items))return importScreen();
   P=base.items;P.forEach(p=>{p.name=nice(p.name);});buildNav();route();boot();
 }
