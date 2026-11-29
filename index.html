@@ -530,7 +530,7 @@ function buildNav(){
   +grp('four','Fournisseurs',FCATS.map(([t,L])=>`<span class="st">${esc(t)}</span>`+L.map(([k,n])=>b('fournisseurs~'+k,esc(n),'ss')).join('')).join('')+`<span class="st">Update</span>`+b('prix','Mise à jour prix €','ss'))
   +`<div class="sep"></div>`
   +`<button class="gh" data-go="cat"><span>Catalogue</span><em>›</em></button>`+grp('calc','Calculettes',b('ref-calc','Calculette Jesmonite')+b('ref-ccire','Calculette Cire'))
-  +`<button class="upd" data-go="update">＋ SKU update</button><button class="upd" data-go="photos">＋ Photo update</button><div class="sep"></div><button class="gh" data-go="reglages"><span>Réglages</span><em>›</em></button>`;
+  +`<button class="upd" data-go="update">＋ SKU update</button><button class="upd" data-go="photos">＋ Photo update</button><div class="sep"></div><button class="gh" data-go="reglages"><span>Réglages</span><em><span id="syncdot" style="font-size:13px;margin-right:6px">✓</span>›</em></button>`;
   side();
 }
 let lastNeed='';
@@ -1013,11 +1013,12 @@ window.addEventListener('hashchange',route);
 /* La Maison de Gabriel · version GitHub Pages
    Stockage : Supabase (table atelier_docs + dossier photos atelier-photos), accès réservé après connexion.
    Lecture des pages de catalogue : dans le navigateur, sans IA (texte du PDF, ou reconnaissance de texte pour les images). */
-let sb=null;
+let sb=null,LAST_SYNC=null,PENDING=0,SYNC_ERR=false;
+const hhmm=d=>d?d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'—';
 const SB_DB={
   doc:p=>({
     get:async()=>{const {data,error}=await sb.from('atelier_docs').select('data').eq('path',p).maybeSingle();if(error)throw error;return {exists:!!data,data:()=>data?data.data:undefined};},
-    set:async d=>{const {error}=await sb.from('atelier_docs').upsert({path:p,data:d,updated_at:new Date().toISOString()});if(error)throw error;}
+    set:async d=>{PENDING++;try{const {error}=await sb.from('atelier_docs').upsert({path:p,data:d,updated_at:new Date().toISOString()});if(error){SYNC_ERR=true;throw error;}SYNC_ERR=false;LAST_SYNC=new Date();}finally{PENDING--;syncBadge();}}
   }),
   collection:c=>({
     get:async()=>{const {data,error}=await sb.from('atelier_docs').select('path,data').like('path',c+'/%');if(error)throw error;return {docs:(data||[]).map(r=>({id:r.path.slice(c.length+1),data:()=>r.data}))};}
@@ -1054,7 +1055,7 @@ async function loadAll(){
   let base=null;
   try{const d=await SB_DB.doc('base/produits').get();if(d.exists)base=d.data();}catch(e){shell('<p class="empty">Impossible de joindre Supabase. Vérifie ta connexion internet puis recharge la page.</p><p class="small" style="text-align:center">Détail : '+esc((e&&(e.message||e.code))||String(e))+'</p>');return;}
   if(!base||!Array.isArray(base.items))return importScreen();
-  P=base.items;P.forEach(p=>{p.name=nice(p.name);});buildNav();route();boot();
+  P=base.items;P.forEach(p=>{p.name=nice(p.name);});buildNav();route();await boot();LAST_SYNC=new Date();SYNC_ERR=false;syncBadge();if(view==='reglages')reglagesPage();
 }
 function importScreen(msg){
   shell(`<div class="hello"><span class="ey">Première ouverture</span><h1>Importer tes fiches</h1><p>Glisse ici le fichier <b>donnees-atelier.json</b>. Il ne faut le faire qu’une seule fois.</p></div>
@@ -1108,9 +1109,28 @@ async function reglagesPage(){
   $('main').innerHTML=`${backBtn()}<div class="head"><div><span class="ey">Compte</span><h1>Réglages</h1></div></div>
   <div class="sec" style="max-width:560px"><h3>Connexion</h3><p>Connectée avec <b>${esc(user&&user.email||'—')}</b>.</p>
   <p class="small">Sans connexion, personne ne peut voir tes fiches, tes prix ni tes recettes.</p>
-  <p style="margin:16px 0 0"><button class="btn alt" id="logout">Se déconnecter</button></p></div>`;
+  <p style="margin:16px 0 0"><button class="btn alt" id="logout">Se déconnecter</button></p></div>
+  <div class="sec" style="max-width:560px"><h3>Synchronisation</h3>
+  <p id="syncline">${syncText()}</p>
+  <p class="small">Tout ce que tu modifies est enregistré tout de suite dans ton espace en ligne. L’appli se resynchronise aussi toute seule quand tu reviens dessus : ce que tu as changé sur ton iPhone apparaît sur ton Mac, et inversement.</p>
+  <p style="margin:16px 0 0"><button class="btn" id="syncnow">Synchroniser maintenant</button></p></div>`;
+  document.getElementById('syncnow').onclick=()=>syncNow(true);
   document.getElementById('logout').onclick=async()=>{await sb.auth.signOut();P=[];loginScreen('Tu es déconnectée.');};
 }
+
+function syncText(){if(SYNC_ERR)return '⚠️ Dernier enregistrement échoué : vérifie ta connexion internet, puis clique sur Synchroniser.';if(PENDING)return '⏳ Enregistrement en cours…';return LAST_SYNC?'✓ Tout est synchronisé · dernière synchronisation à '+hhmm(LAST_SYNC):'Pas encore synchronisé.';}
+function syncBadge(){const e=document.getElementById('syncline');if(e)e.textContent=syncText();const b=document.getElementById('syncdot');if(b){b.textContent=SYNC_ERR?'⚠️':PENDING?'⏳':'✓';b.title=syncText();}}
+let syncing=false;
+async function syncNow(manual){
+  if(syncing||!sb)return;syncing=true;const b=document.getElementById('syncnow');if(b){b.disabled=true;b.textContent='Synchronisation…';}
+  try{const {data:{session}}=await sb.auth.getSession();if(!session){syncing=false;return loginScreen();}
+    const keep=location.hash,y=window.scrollY;const d=await SB_DB.doc('base/produits').get();
+    if(d.exists&&Array.isArray(d.data().items)){P=d.data().items;P.forEach(p=>{p.name=nice(p.name);});for(const k in OV)delete OV[k];await boot();LAST_SYNC=new Date();SYNC_ERR=false;}
+    if(view==='reglages')reglagesPage();else if(!(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))){window.scrollTo(0,y);}
+  }catch(e){SYNC_ERR=true;}
+  syncing=false;syncBadge();const b2=document.getElementById('syncnow');if(b2){b2.disabled=false;b2.textContent='Synchroniser maintenant';}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&LAST_SYNC&&Date.now()-LAST_SYNC>30000)syncNow(false);});
 
 startApp();
 }
