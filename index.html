@@ -514,7 +514,7 @@ const phHTML=p=>p&&p.ph?`<div class="ph${p.mould?' m':''}"><img src="${esc(p.ph)
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h;};
 function matches(r,q){q=(q||'').trim();if(!q)return r;const n=norm(q),f=flat(q);return r.filter(p=>p.sku.startsWith(n)||p.oldsku===n||flat(p.name).includes(f)||flat(p.col||'').includes(f));}
 function inAct(){const A=ACT[act];let r=P.filter(p=>A.f.includes(p.fam));if(sub)r=r.filter(p=>p[A.by]===sub);return r;}
-function here(){if(view==='fiche'&&cur)return cur.fam==='bouquet'?'sku-'+cur.sku.toLowerCase():'cat';if(view==='act')return 'cat';if(view==='cat')return 'cat';if(view.startsWith('ref-'))return view;if(view==='sup')return 'fournisseurs~'+(supK||'cires');if(view==='upd')return 'update';if(view==='pho')return 'photos';if(view==='prix')return 'prix';return view==='home'?'accueil':'';}
+function here(){if(view==='fiche'&&cur)return cur.fam==='bouquet'?'sku-'+cur.sku.toLowerCase():'cat';if(view==='act')return 'cat';if(view==='cat')return 'cat';if(view.startsWith('ref-'))return view;if(view==='sup')return 'fournisseurs~'+(supK||'cires');if(view==='upd')return 'update';if(view==='pho')return 'photos';if(view==='reglages')return 'reglages';if(view==='prix')return 'prix';return view==='home'?'accueil':'';}
 const srch=k=>`<form class="field sf" data-s="${k}" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q${k}" class="sq" data-s="${k}" type="search" autocomplete="off" enterkeyhint="go" placeholder="SKU ${k==='b'?'bougie':'déco'}" aria-label="Rechercher un SKU ${esc(SC[k].n)}" value="${esc(SQ[k])}"></form>`;
 const FCATS=[['Bougies',[['cires','Cires'],['colorants','Colorants'],['parfums','Parfums'],['meches','Mèches']]],['Jesmonite',[['jesmonite','Jesmonite'],['pigments','Pigments']]],['Bouquets',[['bouquets','Bouquets']]]];
 function buildNav(){
@@ -530,7 +530,7 @@ function buildNav(){
   +grp('four','Fournisseurs',FCATS.map(([t,L])=>`<span class="st">${esc(t)}</span>`+L.map(([k,n])=>b('fournisseurs~'+k,esc(n),'ss')).join('')).join('')+`<span class="st">Update</span>`+b('prix','Mise à jour prix €','ss'))
   +`<div class="sep"></div>`
   +`<button class="gh" data-go="cat"><span>Catalogue</span><em>›</em></button>`+grp('calc','Calculettes',b('ref-calc','Calculette Jesmonite')+b('ref-ccire','Calculette Cire'))
-  +`<button class="upd" data-go="update">＋ SKU update</button><button class="upd" data-go="photos">＋ Photo update</button>`;
+  +`<button class="upd" data-go="update">＋ SKU update</button><button class="upd" data-go="photos">＋ Photo update</button><div class="sep"></div><button class="gh" data-go="reglages"><span>Réglages</span><em>›</em></button>`;
   side();
 }
 let lastNeed='';
@@ -946,6 +946,7 @@ function route(){
   if(h==='prix'){view='prix';side();prixPage();window.scrollTo(0,0);return;}
   if(h==='update'){view='upd';side();updPage();window.scrollTo(0,0);return;}
   if(h==='photos'){view='pho';side();phoPage();window.scrollTo(0,0);return;}
+  if(h==='reglages'){view='reglages';side();reglagesPage();window.scrollTo(0,0);return;}
   if((m=h.match(/^recherche-([bd])$/))){scope=m[1];view='search';lastList=h;side();searchList();return;}
   view='home';side();home();
 }
@@ -1033,7 +1034,7 @@ const LOCAL_READ={local:true};
 function shell(html){document.getElementById('nav').innerHTML='';document.getElementById('main').innerHTML=html;}
 async function startApp(){
   if(!window.SUPA_URL||!window.SUPA_KEY||/COLLE-ICI/.test(window.SUPA_URL+window.SUPA_KEY)||!window.supabase){shell('<div class="hello"><h1>Configuration à finir</h1><p>Il manque l’adresse Supabase dans config.js.</p></div>');return;}
-  sb=window.supabase.createClient(window.SUPA_URL,window.SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  sb=window.supabase.createClient(window.SUPA_URL,window.SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'maison-gabriel-atelier-auth'}});
   const {data:{session}}=await sb.auth.getSession();
   if(!session)return loginScreen();
   loadAll();
@@ -1099,6 +1100,16 @@ async function localRead(pre){
   const re=new RegExp('\\b('+pres.join('|')+')\\s*-?\\s*(\\d{1,3})\\b','i'),blocks=[];
   lines.forEach(l=>{const m=l.match(re);if(m){const sku=(m[1].toUpperCase()+String(+m[2]).padStart(2,'0'));if(!blocks.find(b=>b.sku===sku)){blocks.push({sku,fam:pre[m[1].toUpperCase()],lines:[l]});return;}}if(blocks.length)blocks[blocks.length-1].lines.push(l);});
   return {produits:blocks.map(b=>parseBlock(b.sku,b.lines,b.fam))};
+}
+
+/* ---------- Réglages : compte connecté, déconnexion ---------- */
+async function reglagesPage(){
+  const {data:{user}}=await sb.auth.getUser();
+  $('main').innerHTML=`${backBtn()}<div class="head"><div><span class="ey">Compte</span><h1>Réglages</h1></div></div>
+  <div class="sec" style="max-width:560px"><h3>Connexion</h3><p>Connectée avec <b>${esc(user&&user.email||'—')}</b>.</p>
+  <p class="small">Sans connexion, personne ne peut voir tes fiches, tes prix ni tes recettes.</p>
+  <p style="margin:16px 0 0"><button class="btn alt" id="logout">Se déconnecter</button></p></div>`;
+  document.getElementById('logout').onclick=async()=>{await sb.auth.signOut();P=[];loginScreen('Tu es déconnectée.');};
 }
 
 startApp();
