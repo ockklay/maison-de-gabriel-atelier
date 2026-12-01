@@ -156,6 +156,9 @@ td.strong{font-weight:600;color:var(--rose)}
 .li li.isub,tr.isub td:first-child{padding-left:26px;position:relative}
 .li li.isub::before,tr.isub td:first-child::before{content:"•";position:absolute;left:10px;color:var(--brown);font-size:20px;line-height:1;top:50%;transform:translateY(-55%)}
 .li li.isub::before{top:12px;transform:none}
+.phcell{display:flex;flex-direction:column;gap:8px}
+.phn,#phname{width:100%;font:15px Jost,sans-serif;padding:9px 12px;border:1px solid transparent;border-radius:12px;background:color-mix(in srgb,var(--blush) 45%,var(--paper));color:var(--ink);min-height:42px}
+.phn{text-align:center}#phname{font-size:16px;min-height:46px}
 .phrow{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:center;margin-top:18px}
 .phz{position:relative;display:block;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .phz input{display:none}
@@ -504,6 +507,13 @@ const SC={b:{n:'Bougie',f:['moulee','fondant','coulee']},d:{n:'Déco',f:['deco',
 const SQ={b:'',d:''};let scope='b';
 const TILES=[['moulee','moulee','Bougie moulée','A01'],['fondant','fondant','Fondants','F01'],['coulee~Classiques','coulee','Classiques','C18'],['coulee~Thématiques','coulee','Thématiques','C33'],['bouquet','bouquet','Bouquet','BQ01'],['deco','deco','Petite déco','D09'],['support','support','Support','S07'],['bruleur','bruleur','Brûleur','B01']];
 let TPH={};
+/* Noms modifiés depuis Photo update : t = libellés des cases (accueil/catalogue), c = collections renommées (ancien → nouveau) */
+let NOMS={t:{},c:{}};const TILE0=TILES.map(x=>x[2]);
+function applyNoms(){
+  TILES.forEach((x,i)=>{x[2]=NOMS.t[x[0]]||TILE0[i];const [a,s]=x[0].split('~');if(s)ACT[a].sub[s]=x[2];else ACT[a].n=x[2];});
+  P.forEach(p=>{for(let k=0;k<6&&p.col&&NOMS.c[p.col]&&NOMS.c[p.col]!==p.col;k++)p.col=NOMS.c[p.col];});
+}
+async function saveNoms(){if(!DB)return false;try{await DB.doc('reglages/noms').set({t:Object.assign({},NOMS.t),c:Object.assign({},NOMS.c)});return true;}catch(e){return false;}}
 const REF={cire:'Cire',colcire:'Colorants cire',meches:'Mèches',parfums:'Parfums',coljes:'Colorant jesmonite',calc:'Calculator',ccire:'Calculette cire'};
 const openG=new Set();
 const actOf=p=>Object.keys(ACT).find(k=>ACT[k].f.includes(p.fam));
@@ -804,6 +814,8 @@ async function boot(){
   [DB,ASSETS,SAMPLE]=[SB_DB,SB_ASSETS,LOCAL_READ];
   if(DB){try{const snap=await Promise.race([DB.collection('fiches').get(),new Promise((_,rj)=>setTimeout(()=>rj('t'),10000))]);snap.docs.forEach(d=>applyOv(d.data()||{}));}catch(e){}
     try{const t=await DB.doc('reglages/photos').get();if(t.exists)TPH=Object.assign({},t.data());}catch(e){}
+    try{const t=await DB.doc('reglages/noms').get();if(t.exists){const d=t.data()||{};NOMS={t:Object.assign({},d.t||{}),c:Object.assign({},d.c||{})};}}catch(e){}
+    applyNoms();
     try{const t=await DB.doc('reglages/prix').get();if(t.exists){const d=t.data();PRX=Object.assign({},d.prx||{});FMT=Object.assign({},d.fmt||{});LNK=Object.assign({},d.lnk||{});SUPO=Object.assign({},d.sup||{});for(const [k,v] of Object.entries(d.parf||{}))if(!(('parf:'+k) in PRX))PRX['parf:'+k]=v;for(const [k,v] of Object.entries(d.col||{}))if(!(('col:'+k) in PRX))PRX['col:'+k]=v;applyPrix();}}catch(e){}}
   if(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
   buildNav();if(view==='fiche'&&cur)render();else route();
@@ -812,16 +824,16 @@ async function boot(){
 const PH={sku:'',msg:'',busy:false};
 function phoPage(){
   const ok=ASSETS&&DB,n=norm(PH.sku||''),p=n?P.find(x=>x.sku===n):null;
-  let h=`${backBtn()}<div class="head"><h1>Photo update</h1><p>Change la photo d’un produit ou d’une catégorie</p></div>`;
+  let h=`${backBtn()}<div class="head"><h1>Photo update</h1><p>Change la photo ou le nom d’un produit ou d’une catégorie</p></div>`;
   if(!ok)h+=`<div class="note warn">Le changement de photo n’est pas disponible : reconnecte-toi.</div>`;
   h+=`<section class="sec"><h3>Photo d’un produit</h3><div class="ctrl"><div><label for="phsku">SKU</label><input id="phsku" type="text" list="phlist" value="${esc(PH.sku)}" placeholder="ex. A01" autocomplete="off"><datalist id="phlist">${P.map(x=>`<option value="${esc(x.sku)}">${esc(x.name)}</option>`).join('')}</datalist></div></div>`;
-  if(p)h+=`<div class="phrow"><div class="phz" id="phz">${phHTML(p)}<span class="phzt">${PH.busy?'Envoi…':'Glisse la nouvelle photo ici'}</span></div><div><div class="sku">${esc(p.sku)}</div><h2>${esc(p.name)}</h2><p class="small">${esc(FAM[p.fam]||'')}${p.col?' · '+esc(p.col):''}</p><p><button class="btn alt" data-go="sku-${esc(p.sku.toLowerCase())}">Voir la fiche</button></p></div></div>`;
+  if(p)h+=`<div class="phrow"><div class="phz" id="phz">${phHTML(p)}<span class="phzt">${PH.busy?'Envoi…':'Glisse la nouvelle photo ici'}</span></div><div><div class="sku">${esc(p.sku)}</div><h2>${esc(p.name)}</h2><div style="margin:12px 0"><label for="phname">Nom du modèle</label><input id="phname" type="text" value="${esc(p.name)}" ${ok?'':'disabled'}></div><p class="small">${esc(FAM[p.fam]||'')}${p.col?' · '+esc(p.col):''}</p><p><button class="btn alt" data-go="sku-${esc(p.sku.toLowerCase())}">Voir la fiche</button></p></div></div>`;
   else if(n)h+=`<p class="small">Aucun produit ${esc(n)}.</p>`;
   if(PH.msg)h+=`<p class="msg">${esc(PH.msg)}</p>`;
-  const ptile=x=>{const q=P.find(y=>y.sku===x[3]),src=TPH[x[0]];return `<div class="tile" data-tile="${esc(x[0])}">${src?`<div class="ph"><img src="${esc(src)}" alt="" loading="lazy"></div>`:phHTML(q)}<span class="tgo"><b>${esc(x[2])}</b></span></div>`;};
+  const ptile=(x,kind)=>{const q=P.find(y=>y.sku===x[3]),src=TPH[x[0]];return `<div class="phcell"><div class="tile" data-tile="${esc(x[0])}">${src?`<div class="ph"><img src="${esc(src)}" alt="" loading="lazy"></div>`:phHTML(q)}<span class="tgo"><b>${esc(x[2])}</b></span></div><input type="text" class="phn" ${kind==='c'?`data-cn="${esc(x[2])}"`:`data-tn="${esc(x[0])}"`} value="${esc(x[2])}" aria-label="Nom de ${esc(x[2])}" ${ok?'':'disabled'}></div>`;};
   const A=ACT.moulee,C=[...new Set(P.filter(q=>A.f.includes(q.fam)).map(q=>q.col||'Autres'))],CT=C.map(c=>{const L=P.filter(q=>A.f.includes(q.fam)&&(q.col||'Autres')===c);const pk=L.find(q=>q.ph&&!q.mould)||L[0];return ['moulee~'+c,'moulee',c,pk&&pk.sku];});
-  h+=`</section><section class="sec"><h3>Photos de l’accueil et du catalogue</h3><p class="small">Glisse une photo sur la case à changer.</p><div class="tiles phtiles">${TILES.map(ptile).join('')}</div></section>
-  <section class="sec"><h3>Collections · bougies moulées</h3><div class="tiles phtiles">${CT.map(ptile).join('')}</div></section>`;
+  h+=`</section><section class="sec"><h3>Accueil et catalogue</h3><p class="small">Glisse une photo sur la case à changer. Pour renommer, modifie le nom sous la case : c’est enregistré dès que tu sors du champ.</p><div class="tiles phtiles">${TILES.map(x=>ptile(x,'t')).join('')}</div></section>
+  <section class="sec"><h3>Collections · bougies moulées</h3><div class="tiles phtiles">${CT.map(x=>ptile(x,'c')).join('')}</div></section>`;
   $('main').innerHTML=h;
 }
 async function phoUp(f){
@@ -993,6 +1005,14 @@ document.addEventListener('change',e=>{
   if(['ccwax','ccparf','cccol'].includes(id)){if(id==='ccwax'&&(t.value==='sojacoco')!==(refSt.cc.wax==='sojacoco'))refSt.cc.parf=-1;refSt.cc[id.slice(2)]=id==='ccwax'?t.value:+t.value;refPage('ccire');refocus(id);return;}
   if(id==='ufile'){updFile(t.files[0]);return;}
   if(id==='phf'){phoUp(t.files[0]);return;}
+  if(id==='phname'){const p=P.find(x=>x.sku===norm(PH.sku||''));const v=nice(t.value);if(!p||!v||v===p.name||!DB){if(p)t.value=p.name;return;}
+    saveOv(p.sku,{name:v}).then(()=>{PH.msg=`Nom de ${p.sku} changé : ${v}.`;buildNav();phoPage();}).catch(()=>{PH.msg='L’enregistrement a échoué, réessaie.';phoPage();});return;}
+  if(t.dataset.tn){const k=t.dataset.tn,i=TILES.findIndex(x=>x[0]===k),v=nice(t.value);if(i<0)return;if(!v||v===TILE0[i])delete NOMS.t[k];else NOMS.t[k]=v;applyNoms();
+    saveNoms().then(ok=>{PH.msg=ok?'Nom de la catégorie enregistré.':'L’enregistrement a échoué, réessaie.';buildNav();phoPage();});return;}
+  if(t.dataset.cn){const old=t.dataset.cn,v=nice(t.value);if(!v||v===old){t.value=old;return;}
+    for(const k in NOMS.c)if(NOMS.c[k]===old)NOMS.c[k]=v;NOMS.c[old]=v;delete NOMS.c[v];
+    const ko='moulee~'+old,kn='moulee~'+v;let ph=false;if(TPH[ko]){TPH[kn]=TPH[ko];delete TPH[ko];ph=true;}
+    applyNoms();Promise.all([saveNoms(),ph?DB.doc('reglages/photos').set(Object.assign({},TPH)).then(()=>true,()=>false):true]).then(r=>{PH.msg=r.every(Boolean)?`Collection renommée : ${v}.`:'L’enregistrement a échoué, réessaie.';buildNav();phoPage();});return;}
   if(t.dataset.tile){tileUpload(t.dataset.tile,t.files[0]);return;}
   if(id==='uphoto'){const f=t.files[0];if(f){const T=U.tabs[U.t];T.photo=f;T.photoName=f.name;updPage();}return;}
   if(['wax','parf','col','duo','bc1','bc2'].includes(id)){st[id]=['parf','col','duo','bc1','bc2'].includes(id)?+t.value:t.value;render();refocus(id);}
