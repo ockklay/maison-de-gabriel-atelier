@@ -596,7 +596,7 @@ const JI=n=>Math.max(0,JES.findIndex(c=>c[0]===n));
 const MIXDEF={2:[['Naturel',50],['Rose',50]],3:[['Naturel',50],['Rose',25],['Terracotta',25]],4:[['Naturel',40],['Rose',20],['Terracotta',20],['Latte',20]]};
 const jesNew=comp=>({comp,jq:1,eff:'Uni',c1:0,mc:1,mcol:[JI('Rose'),JI('Terracotta'),JI('Latte')],nc:3,mix:MIXDEF[3].map(([n,v])=>[JI(n),v])});
 const MDROPS={1:6,2:3,3:2};
-const dropsOf=(J,C)=>J[4]==='max'?Math.round(C*JC.maxPig*2)+' noir (max possible · '+fr(C*JC.maxPig)+' g)':J[2].length?J[2].map(x=>Math.round(x[1]*C/15)+' '+x[0]).join(' + '):J[0]==='Noir'?fr(C*JC.maxPig)+' g de noir':'aucun pigment';
+const dropsOf=(J,C)=>J[4]==='max'?Math.round(C*JC.maxPig*2)+' noir (max possible · '+fr(C*JC.maxPig)+' g)':J[2].length?J[2].map(x=>{const v=x[1]*C*JC.liq/15;return Math.max(1,Math.round(v))+' '+x[0];}).join(' + '):J[0]==='Noir'?fr(C*JC.maxPig)+' g de noir':'aucun pigment';
 const recipe15=J=>J[4]==='max'?'max possible':J[2].length?J[2].map(x=>x[1].toLocaleString('fr-FR')+' '+x[0]).join(' + '):J[0]==='Noir'?fr(15*JC.maxPig)+' g de noir':'aucun pigment';
 const jopts=(sel,skipNat)=>JES.map((c,i)=>skipNat&&i===0?'':`<option value="${i}" ${sel==i?'selected':''}>${esc(c[0])}</option>`).join('');
 const dot=i=>`<i class="dot" style="background:${JES[i][1]}"></i>`;
@@ -619,7 +619,7 @@ function jesUI(S,effs,o={}){
   if(S.eff==='Uni'){const J=JES[S.c1];h+=`<div class="drops"><small>${dot(S.c1)}${esc(J[0])}</small><span class="big">${esc(dropsOf(J,C))}</span></div>`;}
   if(S.eff==='Marbré'){const J=JES[S.c1],d=MDROPS[S.mc];
     h+=`<div class="drops"><small>${dot(S.c1)}Fond · ${esc(J[0])}</small><span class="big">${esc(dropsOf(J,C))}</span></div>`;
-    S.mcol.slice(0,S.mc).forEach(ci=>{const M=JES[ci];h+=`<div class="drops"><small>${dot(ci)}Marbré · ${esc(M[0])}</small><span class="big">${esc(d*n)} goutte${d*n>1?'s':''}</span><small>${M[2].length>1?`du mélange, à préparer pour 15 g de composite : <b>${esc(recipe15(M))}</b>`:`de ${esc(M[2].length?M[2][0][0]:M[0].toLowerCase())}`}${n>1?` · ${d} par pièce`:''}</small></div>`;});}
+    S.mcol.slice(0,S.mc).forEach(ci=>{const M=JES[ci];h+=`<div class="drops"><small>${dot(ci)}Marbré · ${esc(M[0])}</small><span class="big">${esc(d*n)} goutte${d*n>1?'s':''}</span><small>${M[2].length>1?`du mélange, à préparer pour 15 g de liquide Jesmonite : <b>${esc(recipe15(M))}</b>`:`de ${esc(M[2].length?M[2][0][0]:M[0].toLowerCase())}`}${n>1?` · ${d} par pièce`:''}</small></div>`;});}
   if(S.eff==='Créatif'){const tot=S.mix.reduce((a,m)=>a+(parseFloat(m[1])||0),0);
     h+=`<div class="scroll"><table><thead><tr><th>Couleur</th><th class="n">%</th><th class="n">Composite</th><th class="n">Gouttes</th></tr></thead><tbody>${S.mix.map(m=>{const c=C*(parseFloat(m[1])||0)/100;return `<tr><td>${dot(m[0])}${esc(JES[m[0]][0])}</td><td class="n">${esc(m[1])} %</td><td class="n">${g(c)}</td><td class="n strong">${esc(dropsOf(JES[m[0]],c))}</td></tr>`;}).join('')}</tbody></table></div>`;
     if(Math.round(tot)!==100)h+=`<div class="note warn">Le total fait ${esc(fr(tot))} % : ajuste les pourcentages pour arriver à 100 %.</div>`;}
@@ -735,7 +735,7 @@ function refPage(k){
   if(k==='calc'){
     if(!refSt.k){refSt.k=jesNew('');refSt.k.eau='';}JST=refSt.k;JRE=()=>refPage('calc');
     h+=`<div class="two"><div class="sec"><h3>Calculer</h3>${jesUI(refSt.k,['Uni','Marbré','Créatif'],{eau:1,compLabel:'Composite par pièce (g)'})}</div>
-    <div class="sec"><h3>Toutes les recettes</h3><table><thead><tr><th>Couleur</th><th>Pour 15 g de composite</th></tr></thead><tbody>${JES.map(c=>`<tr><td><span class="sw" style="background:${c[1]}"></span>${esc(c[0])}</td><td>${c[4]==='max'?'max possible':c[2].length?esc(c[2].map(x=>x[1].toLocaleString('fr-FR')+' '+x[0]).join(' + ')):esc(c[3])}</td></tr>`).join('')}</tbody></table></div></div>`;
+    <div class="sec"><h3>Toutes les recettes</h3><table><thead><tr><th>Couleur</th><th>Pour 15 g de liquide Jesmonite</th></tr></thead><tbody>${JES.map(c=>`<tr><td><span class="sw" style="background:${c[1]}"></span>${esc(c[0])}</td><td>${c[4]==='max'?'max possible':c[2].length?esc(c[2].map(x=>x[1].toLocaleString('fr-FR')+' '+x[0]).join(' + ')):esc(c[3])}</td></tr>`).join('')}</tbody></table></div></div>`;
   }
   if(k==='ccire'){
     const S=refSt.cc=refSt.cc||{eau:'',qty:1,wax:'mix',parf:-1,col:-1};
