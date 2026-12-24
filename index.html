@@ -6,20 +6,20 @@
 <title>La Maison de Gabriel</title>
 <link rel="icon" href="icone-mac.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#f3e8e7"><link rel="apple-touch-icon" href="apple-touch-icon-mac.png"><meta name="apple-mobile-web-app-title" content="La Maison de Gabriel Commandes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE soft, handmade, elegant: the shop's own boutique voice, calm at the workbench
    IDEA a small atelier app: left column = the day's task and the reference binders, right = the production card
    PICTURE the product photo, large, rounded, vertically centred beside the recipe
    COLOUR warm ivory ground, greige sidebar, blush from the logo, cocoa ink, dusty-rose accent, honey for beeswax
-   TYPE Cormorant Garamond (wordmark, SKU, titles) + Jost (labels, numbers)
+   TYPE Poppins (wordmark, SKU, titles) + Jost (labels, numbers)
    LAYOUT desktop: 290px sidebar + content; phone: top bar with menu, sidebar slides in, content stacks */
 :root{color-scheme:light dark;--bg:light-dark(#fbf6f5,#1d1816);--paper:light-dark(#ffffff,#27201d);--band:light-dark(#f3e8e7,#2a231f);--blush:light-dark(#f6e8e5,#3b2b2a);--pink:light-dark(#e8c9c0,#5a3b38);--ink:light-dark(#2b2422,#f1e7e0);--brown:light-dark(#5e4a45,#d9b9a5);--soft:light-dark(#7e6d69,#b8a69e);--line:light-dark(#eedcd8,#3a302b);--rose:light-dark(#b0646f,#e9a0aa);--honey:light-dark(#b7802a,#e7b45a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0}
 a{color:var(--rose)}
 img{max-width:100%;display:block}
 button{font:inherit;color:inherit}
@@ -32,7 +32,7 @@ aside{background:var(--band);border-right:1px solid var(--line);position:sticky;
 .nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:9px 10px;cursor:pointer;min-height:42px;font-size:15px}
 .nav button:hover{background:color-mix(in srgb,var(--paper) 60%,transparent)}
 .nav button[aria-current=true]{background:var(--paper);box-shadow:0 0 0 1px var(--line);font-weight:600}
-.gh{justify-content:space-between;font:600 19px 'Cormorant Garamond',serif!important;margin-top:6px}
+.gh{justify-content:space-between;font:600 19px Poppins,system-ui,sans-serif!important;margin-top:6px}
 .gh em{font:400 18px Jost,sans-serif;font-style:normal;color:var(--soft)}
 .kids{display:grid;gap:2px;padding-left:8px;margin-bottom:4px}
 .nav i{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
@@ -55,7 +55,7 @@ main{padding:28px clamp(16px,3.5vw,44px) 50px;max-width:1220px;width:100%}
 .task:hover{transform:translateY(-3px)}
 .task .ph{aspect-ratio:4/3.3}
 .task div.t{padding:12px 14px 14px}
-.task b{font:600 24px/1.05 "Cormorant Garamond",serif;display:block}
+.task b{font:600 24px/1.05 Poppins,system-ui,sans-serif;display:block}
 .task span{font-size:14px;color:var(--soft)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:16px}
 .head h1{font-size:clamp(30px,4.5vw,42px)}
@@ -63,13 +63,13 @@ main{padding:28px clamp(16px,3.5vw,44px) 50px;max-width:1220px;width:100%}
 .ph{aspect-ratio:1;background:#fff;display:grid;place-items:center;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover}
 .ph.m img{object-fit:contain;padding:14%}
-.ph .none{font:italic 500 18px "Cormorant Garamond",serif;color:var(--soft);padding:12px;text-align:center}
+.ph .none{font:italic 500 18px Poppins,system-ui,sans-serif;color:var(--soft);padding:12px;text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .card{aspect-ratio:1;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--paper);border:0;border-radius:22px;padding:0;text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:transform .2s}
 .card:hover{transform:translateY(-2px)}
 .card .ph{aspect-ratio:auto;height:100%}
 .cap{padding:10px 12px 12px}
-.cap b{font:700 19px "Cormorant Garamond",serif;color:var(--rose);display:block;line-height:1}
+.cap b{font:700 19px Poppins,system-ui,sans-serif;color:var(--rose);display:block;line-height:1}
 .cap span{font-size:14px;display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .empty{color:var(--soft);padding:30px 0;font-size:17px}
 .fiche{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3.5vw,44px);align-items:start}
@@ -81,7 +81,7 @@ main{padding:28px clamp(16px,3.5vw,44px) 50px;max-width:1220px;width:100%}
 .hero .ph.m{background:linear-gradient(#fff,#f7f1ec)}
 .hero small{display:block;color:var(--soft);font-size:13px;margin:8px 4px 0}
 .back{background:none;border:0;font:500 15px Jost,sans-serif;cursor:pointer;padding:6px 0;min-height:40px;margin-bottom:6px}
-.sku{font:700 clamp(46px,7vw,66px)/.95 "Cormorant Garamond",serif;color:var(--rose)}
+.sku{font:700 clamp(46px,7vw,66px)/.95 Poppins,system-ui,sans-serif;color:var(--rose)}
 .fiche h2{font-size:clamp(26px,4vw,36px);margin-top:2px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
 .tag{background:var(--blush);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500}
@@ -100,8 +100,8 @@ label{font-size:13px;color:var(--soft);display:block;margin-bottom:3px}
 select,.ctrl input{width:100%;font:16px Jost,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:46px}
 .result{display:flex;gap:10px 28px;flex-wrap:wrap;align-items:flex-end;margin:18px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
 .result small{color:var(--soft);display:block;font-size:13px}
-.big{font:700 clamp(36px,5.5vw,48px)/1 "Cormorant Garamond",serif;color:var(--rose);white-space:nowrap}
-.mid{font:600 26px "Cormorant Garamond",serif;white-space:nowrap}
+.big{font:700 clamp(36px,5.5vw,48px)/1 Poppins,system-ui,sans-serif;color:var(--rose);white-space:nowrap}
+.mid{font:600 26px Poppins,system-ui,sans-serif;white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:13px;color:var(--soft);font-weight:500}
@@ -128,10 +128,10 @@ li{margin:3px 0}
 .logo img{width:100%;height:auto}
 @media(prefers-color-scheme:dark){.logo img,.top img{filter:brightness(0) invert(.92)}}
 :root[data-theme=dark] .logo img{filter:brightness(0) invert(.92)}
-.gt{font:600 19px/1.1 "Cormorant Garamond",serif;color:var(--brown);margin:10px 10px 4px;display:block}
+.gt{font:600 19px/1.1 Poppins,system-ui,sans-serif;color:var(--brown);margin:10px 10px 4px;display:block}
 .gh{color:var(--brown)}
 .nav .bq span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nav .bq b{flex:none;font:700 16px "Cormorant Garamond",serif;color:var(--rose);font-variant-numeric:lining-nums}
+.nav .bq b{flex:none;font:700 16px Poppins,system-ui,sans-serif;color:var(--rose);font-variant-numeric:lining-nums}
 .nav .upd{margin-top:6px;border:1px dashed var(--brown);color:var(--brown);justify-content:center;font-weight:600}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
@@ -165,7 +165,7 @@ td.strong{font-weight:600;color:var(--rose)}
 .phzt{position:absolute;inset:auto 0 0 0;padding:18px;text-align:center;background:linear-gradient(180deg,transparent,rgba(52,34,28,.6));color:#fff;font:600 14px Jost,sans-serif}
 .phzt small{font-weight:400;opacity:.85}
 .phz.dz{outline:3px dashed var(--pink);outline-offset:-3px}.phz.dz .ph{opacity:.55}
-.phtiles .tile{text-transform:none;letter-spacing:0}.phtiles .tgo b{text-transform:none;letter-spacing:0;font:500 clamp(22px,2vw,28px)/1.05 "Cormorant Garamond",serif}.phtiles .tgo{pointer-events:none}
+.phtiles .tile{text-transform:none;letter-spacing:0}.phtiles .tgo b{text-transform:none;letter-spacing:0;font:500 clamp(22px,2vw,28px)/1.05 Poppins,system-ui,sans-serif}.phtiles .tgo{pointer-events:none}
 @media(max-width:700px){.phrow{grid-template-columns:1fr}}
 .nav .bq{gap:8px}
 .two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -186,12 +186,12 @@ td.strong{font-weight:600;color:var(--rose)}
 .drop{border:2px dashed var(--pink);border-radius:22px;background:var(--paper);padding:34px 20px;text-align:center;cursor:pointer;display:block;transition:background .2s}
 .drop.on{background:var(--blush)}
 .hint{display:block;margin-top:6px;background:none;border:0;padding:0;color:var(--brown);font:500 12.5px Jost,sans-serif;text-decoration:underline;cursor:pointer;text-align:left}
-.drop b{font:600 26px "Cormorant Garamond",serif;display:block;color:var(--ink)}
+.drop b{font:600 26px Poppins,system-ui,sans-serif;display:block;color:var(--ink)}
 .drop span{color:var(--soft)}
 .drop input{display:none}
 .prev{max-height:340px;width:auto;margin:14px auto 0;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
-.tabs button{border:1px solid var(--line);background:var(--bg);border-radius:12px 12px 0 0;padding:8px 14px;cursor:pointer;font:600 17px "Cormorant Garamond",serif;min-height:42px}
+.tabs button{border:1px solid var(--line);background:var(--bg);border-radius:12px 12px 0 0;padding:8px 14px;cursor:pointer;font:600 17px Poppins,system-ui,sans-serif;min-height:42px}
 .tabs button[aria-selected=true]{background:var(--paper);border-bottom-color:var(--paper);color:var(--rose)}
 .tabs+.sec{margin-top:-1px;border-top-left-radius:0}
 .badge{display:inline-block;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
@@ -233,7 +233,7 @@ aside{gap:6px;padding:26px 18px 30px}
 #nav .sq{background:var(--paper);border-color:transparent;box-shadow:0 1px 2px rgba(74,52,44,.08);min-height:44px;font-size:15px}
 #nav .sq:focus{border-color:var(--rose);outline:none}
 .sep{height:1px;background:color-mix(in srgb,var(--brown) 22%,transparent);margin:18px 10px 6px}
-.gh{font:600 20px 'Cormorant Garamond',serif!important;color:var(--ink)!important;margin-top:0}
+.gh{font:600 20px Poppins,system-ui,sans-serif!important;color:var(--ink)!important;margin-top:0}
 .nav .upd{margin-top:14px}
 main{padding:40px clamp(18px,4vw,56px) 70px;max-width:1240px}
 .hello h1{font-size:clamp(38px,5.4vw,58px);font-weight:500}
@@ -249,7 +249,7 @@ main{padding:40px clamp(18px,4vw,56px) 70px;max-width:1240px}
 .tile:hover .ph img{transform:scale(1.04)}
 .tgo{position:absolute;inset:0;border:0;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;background:linear-gradient(180deg,transparent 45%,rgba(52,34,28,.62));color:#fff}
 .tgo .ey{color:rgba(255,255,255,.85);margin-bottom:4px}
-.tgo b{font:500 clamp(26px,2.6vw,34px)/1.05 "Cormorant Garamond",serif}
+.tgo b{font:500 clamp(26px,2.6vw,34px)/1.05 Poppins,system-ui,sans-serif}
 .tgo span:last-child{font-size:13px;opacity:.85;margin-top:4px}
 .tph{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;cursor:pointer;color:var(--ink);opacity:0;transition:opacity .2s}
 .tile:hover .tph,.tph:focus-within{opacity:1}
@@ -262,7 +262,7 @@ main{padding:40px clamp(18px,4vw,56px) 70px;max-width:1240px}
 .card:hover .ph img{transform:scale(1.04)}
 .card:hover{transform:none}
 .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 18px;background:linear-gradient(180deg,transparent,rgba(52,34,28,.6));color:#fff}
-.cap b{color:#fff;font:600 30px/1 "Cormorant Garamond",serif}
+.cap b{color:#fff;font:600 30px/1 Poppins,system-ui,sans-serif}
 .cap span{font-size:14px;opacity:.92;margin-top:4px}
 .seg{display:inline-flex;gap:4px;padding:4px;background:var(--band);border-radius:999px;margin:-8px 0 24px}
 .seg button{border:0;background:none;border-radius:999px;padding:8px 18px;font:500 14px Jost,sans-serif;cursor:pointer;min-height:38px;color:var(--soft)}
@@ -281,7 +281,7 @@ main{padding:40px clamp(18px,4vw,56px) 70px;max-width:1240px}
 .ess div,.chips div{background:none;box-shadow:none;border-radius:0;padding:0 26px;border-left:1px solid var(--line)}
 .ess div:first-child,.chips div:first-child{padding-left:0;border-left:0}
 .ess small,.chips small,.result small,.drops small,label{font:500 10.5px/1.3 Jost,sans-serif!important;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
-.ess strong,.chips strong{font:500 27px/1.15 "Cormorant Garamond",serif;font-variant-numeric:lining-nums;display:block;margin-top:4px}
+.ess strong,.chips strong{font:500 27px/1.15 Poppins,system-ui,sans-serif;font-variant-numeric:lining-nums;display:block;margin-top:4px}
 .note{background:color-mix(in srgb,var(--blush) 70%,transparent);border-radius:16px;font-size:14.5px}
 .sec{border-radius:30px;padding:clamp(20px,3vw,32px);margin-top:22px;box-shadow:0 1px 0 var(--line),0 26px 50px -38px rgba(74,52,44,.5)}
 .sec h3{font-weight:500;font-size:30px;margin-bottom:20px}
@@ -316,7 +316,7 @@ td{padding:11px 6px}
 .card .ph.m~.cap,.card .ph:not(:has(img))~.cap{background:linear-gradient(180deg,transparent,rgba(255,255,255,.94) 45%);color:var(--ink)}
 .card .ph.m~.cap b,.card .ph:not(:has(img))~.cap b{color:var(--rose)}
 .ph .none{padding-bottom:30%}
-.ctrl input.ro{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding-left:0;font:500 24px "Cormorant Garamond",serif;color:var(--ink);cursor:default;font-variant-numeric:lining-nums}
+.ctrl input.ro{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding-left:0;font:500 24px Poppins,system-ui,sans-serif;color:var(--ink);cursor:default;font-variant-numeric:lining-nums}
 
 .back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 14px 6px 10px;border-radius:999px;background:var(--paper);box-shadow:0 1px 3px rgba(74,52,44,.12);color:var(--brown);min-height:36px}
 .back:hover{color:var(--rose)}
@@ -358,7 +358,7 @@ td{padding:11px 6px}
 .nat{font:500 15px Jost,sans-serif;padding:9px 0}
 .bqn{display:flex;gap:16px;margin:10px 0 6px}
 .bqn small{display:block;font:500 10px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-.bqn strong{font:500 24px "Cormorant Garamond",serif;font-variant-numeric:lining-nums}
+.bqn strong{font:500 24px Poppins,system-ui,sans-serif;font-variant-numeric:lining-nums}
 .bqx table{font-size:13.5px}.bqx td{padding:6px 2px}
 @media(max-width:1180px){.bqb{grid-template-columns:minmax(0,1fr)}.bqh{min-height:0}}
 .tile .ph.m~.tgo,.tile .ph:not(:has(img))~.tgo{background:linear-gradient(180deg,transparent 40%,rgba(255,255,255,.95) 78%);color:var(--ink)}
@@ -399,6 +399,29 @@ main::before{content:"";position:fixed;inset:0 0 0 290px;z-index:-1;pointer-even
   radial-gradient(38% 30% at 96% 4%,color-mix(in srgb,var(--sidewash) 45%,transparent),transparent 75%),
   radial-gradient(30% 26% at 70% 100%,color-mix(in srgb,var(--sidewash) 28%,transparent),transparent 75%)}
 @media(max-width:900px){main::before{inset:0}}
+
+/* ---------- Titres en Poppins (plus large que l’ancienne police : tailles réduites) ---------- */
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.hello h1{font-size:clamp(28px,4vw,44px)}
+.head h1{font-size:clamp(26px,3.5vw,38px)}
+.fiche h2{font-size:clamp(21px,2.7vw,29px)}
+.sec h3{font-size:22px}.sup h3{font-size:18px}.detail h3{font-size:19px}
+.gh{font-size:15.5px!important;font-weight:500!important}
+.sku{font-size:clamp(40px,5.6vw,58px);line-height:1;letter-spacing:-.03em}
+.big{font-size:clamp(27px,4vw,36px);line-height:1.1;letter-spacing:-.02em}
+.drops .big{font-size:clamp(24px,3.2vw,31px)}
+.mid{font-size:20px}
+.tgo b,.phtiles .tgo b{font-size:clamp(16px,1.45vw,20px);line-height:1.2}
+.cap b{font-size:18px;font-weight:500;line-height:1.15}
+.ess strong,.chips strong{font-size:19px;line-height:1.3}
+.ctrl input.ro,.bqn strong{font-size:18px}
+.nav .bq b{font-size:12.5px;font-weight:600}
+.task b{font-size:18px;line-height:1.2}
+.drop b{font-size:19px;font-weight:500}
+.tabs button{font-size:14px;font-weight:500}
+.ph .none{font-size:14px;font-style:normal}
+@media(max-width:700px){.grid.g3 .cap b{font-size:12.5px}}
+@media(max-width:560px){.ess strong,.chips strong{font-size:16px}}
 </style>
 </head>
 <body>
